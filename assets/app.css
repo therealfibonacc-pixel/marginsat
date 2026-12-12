@@ -1773,3 +1773,7 @@ body.static .cn-grid{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px so
 .shell .revform label[for="sc-file"],.shell .revform .chk{grid-column:1 / -1}
 .shell .revform input[type=file]{max-width:100%;font:inherit;font-size:14px}
 @media (max-width:560px){.shell .revform{grid-template-columns:minmax(0,1fr)}}
+/* Discord link beside the name button */
+.shell .bar > .dc{position:absolute;top:28px;right:calc(var(--gut) + 30px);display:grid;place-items:center;width:24px;height:24px;color:var(--accent)}
+.shell .bar > .dc svg{width:19px;height:19px}
+.shell .bar > .dc:hover{color:var(--ink)}

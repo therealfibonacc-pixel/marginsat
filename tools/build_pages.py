@@ -157,7 +157,7 @@ def page(path, title, desc, h1, lead, body, crumbs=(), side="", hero_btns="", ka
 FOOTER = ('<footer class="foot wrap"><a class="brand sm" href="/" aria-label="Margin home">' + WORDMARK + '</a>'
           '<p>Independent SAT practice by Lamai Hons. Not affiliated with College Board.</p>'
           '<nav aria-label="Footer"><a href="/#bank">Question bank</a><a href="/#concepts">Concept drills</a><a href="/#guide">Guide</a>'
-          '<a href="/paper/">Paper mode</a><a href="/the-art-of-solving-problems.pdf">Problem-solving guide</a><a href="/#tutoring">Tutoring</a></nav>'
+          '<a href="/paper/">Paper mode</a><a href="/the-art-of-solving-problems.pdf">Problem-solving guide</a><a href="/#tutoring">Tutoring</a><a href="https://discord.gg/rMRV9ygN7" target="_blank" rel="noopener">Discord</a></nav>'
           '<nav class="foot-2" aria-label="Guides"><a href="/sat-practice-tests/">Free SAT practice tests</a><a href="/sat-question-bank/">Hard SAT questions</a>'
           '<a href="/sat-math-concepts/">SAT Math concepts</a><a href="/sat-guide/">How the tests are made</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav></footer>')
 
