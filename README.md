@@ -22,4 +22,10 @@ This repository holds the built site, served by GitHub Pages. Progress is saved 
   - `--adsense-client ca-pub-… --adsense-slot …` turns on the one manual ad unit and writes `ads.txt`
   - `--search-console <token>` adds Google's verification meta tag (DNS verification works too)
 
+## Look and reviews
+
+Since December 2026 every page except the test screen uses a plain style: one 15px text size, system fonts, text links and no cards. The rules are the "plain" section at the end of `assets/app.css` (landing-page parts at the end of `assets/site.css`, paper mode's at the end of its own `<style>`). The Bluebook-style test screen is untouched.
+
+Reviews: the form on the home page posts to a small Netlify project, `marginsat-reviews` (Netlify Forms, honeypot spam filter), whose `/thanks/` page sends the student back to `marginsat.com/#reviews-thanks`. New reviews wait in the Netlify dashboard under Forms. To publish one, add it to the `REVIEWS` list in `index.html` and run `python3 tools/prerender.py`. The "Trusted by" line is `TRUST_LINE` next to it.
+
 Ads appear in one labeled slot near the bottom of the home page, reports, history, the bank and concept pages, and the landing pages. Never in the test screen, single bank questions, or paper mode. Add `?adpreview=1` to any URL to see where the slot goes before AdSense is set up (`?adpreview=0` turns the preview off).
