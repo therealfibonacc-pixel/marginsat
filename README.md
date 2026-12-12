@@ -29,3 +29,6 @@ Since December 2026 every page except the test screen uses a plain style: one 15
 Reviews: the form on the home page posts to a small Netlify project, `marginsat-reviews` (Netlify Forms, honeypot spam filter), whose `/thanks/` page sends the student back to `marginsat.com/#reviews-thanks`. New reviews wait in the Netlify dashboard under Forms. To publish one, add it to the `REVIEWS` list in `index.html` and run `python3 tools/prerender.py`. The "Trusted by" line is `TRUST_LINE` next to it.
 
 Ads appear in one labeled slot near the bottom of the home page, reports, history, the bank and concept pages, and the landing pages. Never in the test screen, single bank questions, or paper mode. Add `?adpreview=1` to any URL to see where the slot goes before AdSense is set up (`?adpreview=0` turns the preview off).
+
+### Score reports in the margins
+Students send score screenshots through the "Share your score" form (Netlify form `score` on marginsat-reviews, with an image upload and a consent box). To add one: download it from Netlify, blur or crop any name, save a 300px-wide `.webp` in `assets/scores/`, add it to `SCORES` in `index.html`, then run the prerender. The columns only show on screens 1280px and wider, and never on the test screen.
