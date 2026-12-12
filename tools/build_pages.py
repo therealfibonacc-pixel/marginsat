@@ -42,7 +42,7 @@ DOMS = ["Algebra", "Advanced Math", "Problem-Solving and Data Analysis", "Geomet
 LEVELS = {1: "Level 1 · Warm-up", 2: "Level 2 · Test level", 3: "Level 3 · Beyond the test"}
 TIERS = {1: "Hard", 2: "Harder", 3: "Hardest", 4: "Extreme"}
 
-WORDMARK = '<span class="wordmark" aria-hidden="true">Marg<span class="wi">\u0131<span class="o"></span></span>n</span>'
+WORDMARK = '<span class="wordmark" aria-hidden="true">Margin</span>'
 NAV = [("/sat-practice-tests/", "Practice tests"), ("/sat-question-bank/", "Question bank"),
        ("/sat-math-concepts/", "Concepts"), ("/paper/", "Paper"), ("/sat-guide/", "Guide")]
 

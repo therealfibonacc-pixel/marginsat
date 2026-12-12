@@ -1705,3 +1705,56 @@ body.static .cn-grid{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px so
 #extras .foot nav > *{margin-right:8px;white-space:nowrap}
 #extras .foot nav > :not(:last-child)::after{content:"|";display:inline-block;margin-left:8px;color:var(--rule);text-decoration:none}
 @media (max-width:640px){.shell .trow{grid-template-columns:minmax(0,1fr) auto}}
+.shell .poll{margin-top:6px}
+.shell .poll .btn{font-size:16px;line-height:1}
+
+/* ----- draft A: welcome, boxes, popup ----- */
+.shell,#extras,body.static{--box:#f5f5f4;--box-line:#e2e2e0;--red:#fbf1f0;--red-line:#ebcfcc}
+.shell .hero.welcome,.shell .band.tall .hero.welcome{display:block;text-align:center;padding-top:44px;padding-bottom:36px}
+.shell .welcome .title{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.shell .welcome .lead{margin-top:6px}
+.shell .welcome .acts{justify-content:center;margin-top:14px;gap:4px 20px}
+.shell .chip{display:inline-block;margin:18px 0 0;padding:4px 12px;background:var(--box);border:1px solid var(--box-line);color:var(--ink-2)}
+.shell .cando-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.shell .cando{padding:12px 14px;background:var(--box);border:1px solid var(--box-line)}
+.shell .cando p{margin:0}
+.shell .cd-t{font-weight:600}
+.shell .cd-l{margin-top:6px!important}
+.shell .sheet.boxed{padding:14px 16px;background:var(--box);border:1px solid var(--box-line)}
+.shell .sheet.boxed.red{background:var(--red);border-color:var(--red-line)}
+.shell .bx-t{font-weight:600;margin:0}
+.shell .sheet.boxed p{margin:0}
+.shell .rv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.shell .reviews blockquote{margin:0;padding:12px 14px;background:var(--box);border:1px solid var(--box-line)}
+.shell .reviews blockquote footer{margin-top:6px}
+.shell .rv-more{margin-top:10px}
+.shell .rv-more summary{display:inline;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px;list-style:none}
+.shell .rv-more summary::-webkit-details-marker{display:none}
+.shell .rv-more summary::before{content:"[";display:inline-block;margin-right:2px;color:var(--ink-3);text-decoration:none}
+.shell .rv-more summary::after{content:"]";display:inline-block;margin-left:2px;color:var(--ink-3);text-decoration:none}
+.shell .rv-more .revform{margin-top:12px}
+@media (max-width:820px){.shell .cando-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.shell .cando-row,.shell .rv-list{grid-template-columns:minmax(0,1fr)}}
+
+/* the welcome popup */
+.wl{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,20,20,.38);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a}
+.wl-box{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid #1a1a1a;padding:20px 22px 16px}
+.wl-box p{margin:0}
+.wl-top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;margin-bottom:12px;border-bottom:1px dashed #b9b9b9}
+.wl-top span{color:#666}
+.wl-t{font-weight:600}
+.wl-box img{display:block;width:100%;height:auto;margin-top:12px;border:1px solid #999}
+.wl-acts{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px}
+.wl-acts span{display:flex;gap:14px}
+.wl button{font:inherit;padding:0;border:0;background:none;color:#1d4ed8;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.wl button::before{content:"[";display:inline-block;margin-right:2px;color:#777;text-decoration:none}
+.wl button::after{content:"]";display:inline-block;margin-left:2px;color:#777;text-decoration:none}
+.wl .wl-skip{color:#666}
+.wl .wl-next{font-weight:600}
+.wl button:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.shell .hero.landing.welcome .title{font-size:24px;line-height:1.25;font-weight:700}
+.shell dl.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px}
+.shell dl.faq dd{margin:0}
+@media (max-width:560px){.shell dl.faq{grid-template-columns:minmax(0,1fr)}}
+.wl button:focus-visible{outline:1px dotted #1d4ed8;outline-offset:3px}
