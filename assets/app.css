@@ -1593,7 +1593,7 @@ body:has(#app > .shell),body.static{background:#fff;color:#1a1a1a}
 #extras .adhost{max-width:calc(var(--maxw) + 2 * var(--gut))}
 .toast{border-radius:3px;box-shadow:none;font-size:15px}
 .shell .hero.landing .title,.shell .band.tall .title,.shell .title{font-size:15px;line-height:1.6}
-.shell .hero.landing,.shell .hero.landing .hello,.shell .hero.landing .lead{max-width:none}
+.shell .hero.landing .hello,.shell .hero.landing .lead{max-width:none}
 .shell .trust{margin-top:4px}
 .shell *{text-transform:none;letter-spacing:0}
 .shell .nav a{text-transform:lowercase}
