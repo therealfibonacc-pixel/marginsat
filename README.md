@@ -24,7 +24,7 @@ This repository holds the built site, served by GitHub Pages. Progress is saved 
 
 ## Look and reviews
 
-Since December 2026 the site keeps its original page structure and Margin's own colors (warm paper, ink, burgundy, the red dot on the ı) but on flat surfaces: a graphite top bar, hairline panels, flat buttons and system type. The rules are the "flat" section at the end of `assets/app.css`. The home page hero image is a real screenshot of the test screen (`assets/hero-test.webp`, plus an 800px copy). The Bluebook-style test screen is untouched.
+Since December 2026 every page except the test screen uses a plain style: one 15px text size, system fonts, underlined text links, actions shown as [bracketed] links, and dashed rules between the header, each section and the footer. The rules are the "plain" and "plain, organized" sections at the end of `assets/app.css` (landing-page parts at the end of `assets/site.css`). The home page has a captioned screenshot of the test screen (`assets/hero-test.webp`, plus an 800px copy). The Bluebook-style test screen is untouched.
 
 Reviews: the form on the home page posts to a small Netlify project, `marginsat-reviews` (Netlify Forms, honeypot spam filter), whose `/thanks/` page sends the student back to `marginsat.com/#reviews-thanks`. New reviews wait in the Netlify dashboard under Forms. To publish one, add it to the `REVIEWS` list in `index.html` and run `python3 tools/prerender.py`. The "Trusted by" line is `TRUST_LINE` next to it.
 
