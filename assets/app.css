@@ -1777,3 +1777,6 @@ body.static .cn-grid{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px so
 .shell .bar > .dc{position:absolute;top:28px;right:calc(var(--gut) + 30px);display:grid;place-items:center;width:24px;height:24px;color:var(--accent)}
 .shell .bar > .dc svg{width:19px;height:19px}
 .shell .bar > .dc:hover{color:var(--ink)}
+.wl.news .wl-box p + p{margin-top:8px}
+.wl.news .nw-new{color:#555}
+.wl.news a{color:#1d4ed8}

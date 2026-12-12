@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Geist:wght@300..700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap">
 <style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="assets/app.css?v=507046e7a4">
+<link rel="stylesheet" href="assets/app.css?v=d94027f82c">
 <link rel="stylesheet" href="assets/katex.css?v=2fea38b1e4">
 </head>
 <body>
@@ -3114,14 +3114,51 @@ const Tour = (() => {
   }
   function end(){
     if(!root) return;
-    S.toured = true; store.set("cb:toured", true);
+    S.toured = true; store.set("cb:toured", true); store.set("cb:news-redesign", true);
     root.remove(); root = null;
     try{ if(back && back.focus) back.focus(); }catch(_){}
   }
   return {start, end, active};
 })();
+/* one-time note for people who used the old design; brand new visitors get the tour instead */
+const NEWS_KEY = "cb:news-redesign";
+const RETURNING = (() => { try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(/^cb:/.test(k) && k !== NEWS_KEY) return true; } }catch(e){} return false; })();
+if(!RETURNING) store.set(NEWS_KEY, true);
+const News = (() => {
+  let root = null, back = null;
+  function start(){
+    if(root || Tour.active() || Exam.examActive() || store.get(NEWS_KEY)) return;
+    S.meOpen = false; back = document.activeElement;
+    root = document.createElement("div"); root.className = "wl news";
+    root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-labelledby", "nw-h");
+    root.innerHTML = '<div class="wl-box"><div class="wl-top"><b id="nw-h">Margin got a redesign</b></div>' +
+      "<p>Same free tests and questions, and everything you saved is still here. Things are just easier to find now.</p>" +
+      '<p class="nw-new">New: a <a href="' + DISCORD + '" target="_blank" rel="noopener">Discord</a>, scores from Margin students, and a way to share yours.</p>' +
+      '<div class="wl-acts"><button type="button" class="wl-skip" data-nw="tour">Take the tour</button><span><button type="button" class="wl-next" data-nw="ok">Got it</button></span></div></div>';
+    root.addEventListener("click", e => {
+      if(e.target === root){ end(); return; }
+      const b = e.target.closest("[data-nw]"); if(!b) return;
+      end();
+      if(b.dataset.nw === "tour"){ if(S.route.name !== "home") location.hash = "#home"; setTimeout(() => Tour.start(), 60); }
+    });
+    root.addEventListener("keydown", e => {
+      if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); end(); return; }
+      if(e.key !== "Tab") return;
+      const f = [...root.querySelectorAll("button, a")]; const k = f.indexOf(document.activeElement), n = e.shiftKey ? (k <= 0 ? f.length - 1 : k - 1) : (k === f.length - 1 ? 0 : k + 1);
+      e.preventDefault(); f[n].focus();
+    });
+    document.body.appendChild(root); root.querySelector(".wl-next").focus();
+  }
+  function end(){
+    if(!root) return;
+    store.set(NEWS_KEY, true); root.remove(); root = null;
+    try{ if(back && back.focus) back.focus(); }catch(_){}
+  }
+  return {start, end, active:() => !!root};
+})();
+function maybeNews(){ if(RETURNING && !store.get(NEWS_KEY)) setTimeout(() => { if(!Exam.examActive()) News.start(); }, 500); }
 function maybeTour(){
-  if(S.toured || S.tourAsked || S.route.name !== "home" || S.session || attemptsList().length) return;
+  if(S.toured || S.tourAsked || S.route.name !== "home" || S.session || attemptsList().length || (RETURNING && !store.get(NEWS_KEY))) return;
   S.tourAsked = true; setTimeout(() => { if(!S.toured && S.route.name === "home" && !Exam.examActive() && !S.session && !attemptsList().length) Tour.start(); }, 900);
 }
 
@@ -3240,6 +3277,7 @@ if(startLink){ try{ history.replaceState(null, "", location.pathname + location.
 if(Object.values(S.attempts).some(a => a && isTailored(a.test)) || (S.session && isTailored(S.session.test))) Bank.whenReady(() => { if(hydrateDrills() && !Exam.examActive()) render(); });
 else setTimeout(() => { Bank.load().catch(() => {}); }, 2500);
 maybeTour();
+maybeNews();
 unlockStored();
 initPlatform();
 Track.start();
