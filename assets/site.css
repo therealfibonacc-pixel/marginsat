@@ -105,3 +105,12 @@ body.static .cta{justify-content:flex-start}
 body.static .legal .updated,body.static .trow .tm,body.static .cn-grid .cn-card .cn-m{font-size:15px}
 body.static .bar > .btn{display:none}
 body.static .ex{border-bottom:1px dashed #b9b9b9}
+/* resources page */
+.res-intro{max-width:68ch;margin:0 0 14px}
+.res-jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+.res-list{list-style:none;margin:0;padding:0}
+.res-list li{padding:12px 0;border-top:1px solid var(--line,#e3e3e3)}
+.res-list li:first-child{border-top:0;padding-top:4px}
+.res-list li p{margin:3px 0 0;max-width:68ch;color:var(--ink-2,#333)}
+.res-by{color:var(--ink-3,#555);font-size:.92em}
+.res-star{font-size:.8em;font-weight:600;border:1px solid currentColor;padding:0 6px;margin-left:4px;white-space:nowrap}

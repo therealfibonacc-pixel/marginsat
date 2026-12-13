@@ -44,7 +44,7 @@ TIERS = {1: "Hard", 2: "Harder", 3: "Hardest", 4: "Extreme"}
 
 WORDMARK = '<span class="wordmark" aria-hidden="true">Margin</span>'
 NAV = [("/sat-practice-tests/", "Practice tests"), ("/sat-question-bank/", "Question bank"),
-       ("/sat-math-concepts/", "Concepts"), ("/paper/", "Paper"), ("/sat-guide/", "Guide")]
+       ("/sat-math-concepts/", "Concepts"), ("/paper/", "Paper"), ("/resources/", "Resources"), ("/sat-guide/", "Guide")]
 
 SEO_TITLE = {
     "no-solution": "No Solution or Infinitely Many Solutions",
@@ -157,7 +157,7 @@ def page(path, title, desc, h1, lead, body, crumbs=(), side="", hero_btns="", ka
 FOOTER = ('<footer class="foot wrap"><a class="brand sm" href="/" aria-label="Margin home">' + WORDMARK + '</a>'
           '<p>Independent SAT practice by Lamai Hons. Not affiliated with College Board.</p>'
           '<nav aria-label="Footer"><a href="/#bank">Question bank</a><a href="/#concepts">Concept drills</a><a href="/#guide">Guide</a>'
-          '<a href="/paper/">Paper mode</a><a href="/the-art-of-solving-problems.pdf">Problem-solving guide</a><a href="/#tutoring">Tutoring</a><a href="https://discord.gg/rMRV9ygN7" target="_blank" rel="noopener">Discord</a></nav>'
+          '<a href="/paper/">Paper mode</a><a href="/resources/">Video resources</a><a href="/the-art-of-solving-problems.pdf">Problem-solving guide</a><a href="/#tutoring">Tutoring</a><a href="https://discord.gg/rMRV9ygN7" target="_blank" rel="noopener">Discord</a></nav>'
           '<nav class="foot-2" aria-label="Guides"><a href="/sat-practice-tests/">Free SAT practice tests</a><a href="/sat-question-bank/">Hard SAT questions</a>'
           '<a href="/sat-math-concepts/">SAT Math concepts</a><a href="/sat-guide/">How the tests are made</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav></footer>')
 
@@ -436,16 +436,119 @@ def privacy_page():
     return [path]
 
 
+# ------------------------------------------------------------------ resources
+YT = "https://www.youtube.com/watch?v="
+JL_DESMOS = "e-O4nwVHQ-Y"
+RESOURCES = [
+  ("regression", "Regression (start here)",
+   "Regression is the Desmos trick that turns many hard Math questions into typing. If a question gives you a table of points, an equation with unknown constants, or two expressions that must be equal, regression is usually the fastest way in.",
+   [("James Lu SAT", "Regression, from The Last SAT Desmos Guide You'll Need", YT + JL_DESMOS + "&t=1644s", "The clearest walkthrough of SAT regression. This link starts at the regression chapter (27:24).", True),
+    ("James Lu SAT", "Regression with multiple equations (bracket regression)", YT + JL_DESMOS + "&t=2377s", "Solving for constants when one equation has to hold for several values. Starts at 39:37.", False),
+    ("James Lu SAT", "Table regression", YT + JL_DESMOS + "&t=3200s", "Fitting a linear, quadratic or exponential model straight from a table. Starts at 53:20.", False),
+    ("James Lu SAT", "The Last SAT Desmos Guide You'll Need (full video)", YT + JL_DESMOS, "All two hours: regression, lists, number of solutions, circles, equivalent expressions and more.", False),
+    ("Risav Roy", "Most Powerful SAT Desmos Trick", YT + "EaVdYZGgogY", "A short demo of regression with the ~ (tilde) on real SAT-style questions.", False),
+    ("MVP Learners", "The Only SAT Math Desmos Regression Guide you'll ever need", YT + "g4vgbNrWArk", "Linear, quadratic and exponential regression, one model at a time.", False),
+    ("MVP Learners", "Destroy SAT Constants Questions with Desmos Regression", YT + "P02zVa7uA0s", "Using regression to find a missing constant in an equation.", False),
+    ("Desmos Help Center", "Regressions (written guide)", "https://help.desmos.com/hc/en-us/articles/4406972958733", "Desmos's own article: regression templates, the tilde, residuals and R².", False)]),
+  ("regression-ideas", "What regression means (the math behind it)",
+   "The SAT also asks about lines of best fit without Desmos: what the slope means, what the intercept means, and what a residual is. These short Khan Academy videos cover the ideas.",
+   [("Khan Academy", "Estimating the line of best fit", YT + "ioieTr41L24", "What a line of best fit is and how to sketch one from a scatterplot.", False),
+    ("Khan Academy", "Introduction to residuals and least squares regression", YT + "yMgFHbjbAW8", "Residual = actual minus predicted, and why the best line keeps them small.", False),
+    ("Khan Academy", "Interpreting slope of regression line", YT + "PplggM0KtJ8", "Turning the slope into a sentence about the context.", False),
+    ("Khan Academy", "Interpreting y-intercept in regression model", YT + "00YVR5TSZqw", "What the model predicts when x is 0, and when that makes sense.", False)]),
+  ("desmos", "Desmos in general",
+   "Shorter Desmos overviews, if you want the main tricks before the long guide.",
+   [("The SAT Gamified", "Full SAT Desmos Guide (7 Minutes)", YT + "k2UZX09zwSQ", "The fastest overview of the calculator's SAT uses.", False),
+    ("LearnSATMath", "The only SAT Math Desmos Guide you'll ever need", YT + "jCT0jTVzKy0", "Graphing, intersections, sliders and regression with SAT examples.", False),
+    ("Tutorllini Test Prep", "Digital SAT Math - Desmos Lesson #2 Systems of Equations", YT + "oL9_EOn5x7w", "Solving systems by graphing and reading the intersection.", False)]),
+  ("algebra", "Algebra",
+   "Linear equations, word problems and systems.",
+   [("Penguin SAT Prep", "The BEST Way to Solve SAT Linear Word Problems", YT + "eHFr8frXTMA", "Setting up an equation from a word problem without getting lost.", False),
+    ("Khan Academy", "Linear equation word problem", YT + "xKH1Evwu150", "A slower walk through writing and solving a linear equation.", False),
+    ("The Organic Chemistry Tutor", "One Solution, No Solution, or Infinitely Many Solutions", YT + "bq5gDsEdN3Q", "How slopes and intercepts decide the number of solutions.", False),
+    ("Penguin SAT Prep", "Easily Solve SAT Constants Questions", YT + "LJooEH4d434", "Finding the constant that makes a system have no or infinite solutions.", False)]),
+  ("advanced", "Advanced Math",
+   "Quadratics, exponentials and polynomials.",
+   [("The Organic Chemistry Tutor", "Standard Form to Vertex Form - Quadratic Equations", YT + "pf9LkX8hpTQ", "Completing the square to find a parabola's vertex.", False),
+    ("SAT Prep Askerra", "SAT quadratic solution sets: from zero to 800 in one video", YT + "NeLsDUFgN4A", "Roots, the discriminant and how many solutions a quadratic has.", False),
+    ("The Organic Chemistry Tutor", "Exponential Growth and Decay Word Problems & Functions", YT + "e5nwJKUc3bA", "Writing and reading growth and decay models.", False),
+    ("SAT Prep Askerra", "The only video on linear and exponential growth you need to watch", YT + "Bq6dOiVIdWk", "Telling linear change (adding) apart from exponential change (multiplying).", False),
+    ("The Organic Chemistry Tutor", "How To Graph Polynomial Functions Using End Behavior, Multiplicity & Zeros", YT + "a5x4lwnvHM0", "Reading zeros and factors off a polynomial's graph.", False)]),
+  ("data", "Problem-solving and data analysis",
+   "Percentages, ratios, units and statistics.",
+   [("James Lu SAT", "All of Problem Solving and Data Analysis on the SAT", YT + "rytygT3oFO4", "The whole domain in one video.", True),
+    ("James Lu SAT", "All of Percentages on the SAT", YT + "wThmYHwbOVo", "Percent of, percent change and repeated percent changes.", False),
+    ("Math Antics", "Calculating Percent Change", YT + "5nZEUpZX_P0", "The basic idea of percent change, if it's new to you.", False),
+    ("The Organic Chemistry Tutor", "SAT Math Part 29 - Ratios and Proportions Word Problems", YT + "Y4fgwWEGQlg", "Setting up ratios and proportions from words.", False),
+    ("Prep Expert", "How To Do Any Unit Conversion", YT + "-8AAH_OP7Uw", "Multiplying by conversion factors so the units cancel.", False),
+    ("John Jung - The Admission Hackers", "Standard Deviation - ONE Simple Key To ALL The Questions", YT + "s9LDUDl2MwA", "Comparing spread without calculating standard deviation.", False),
+    ("Settele Tutoring", "Margin of Error — a rare but easy SAT topic", YT + "vGRch23Xui0", "What a margin of error lets you conclude, and what it doesn't.", False)]),
+  ("geometry", "Geometry and trigonometry",
+   "Triangles, circles, area and volume, and trig.",
+   [("James Lu SAT", "All of SAT Geometry and Trigonometry", YT + "u6LL3Pbo3HI", "Every geometry and trig idea on the test in one video.", True),
+    ("The SAT Gamified", "All of SAT Geometry and Trigonometry", YT + "wPnE8hqMhSk", "A second full pass through the same topics, from another teacher.", False),
+    ("The Organic Chemistry Tutor", "Special Right Triangles - 30 60 90", YT + "p70UBGCHZrQ", "Side ratios for 30-60-90 triangles.", False),
+    ("The Organic Chemistry Tutor", "Special Right Triangles - 45 45 90", YT + "xzMirNSv1d0", "Side ratios for 45-45-90 triangles.", False),
+    ("The Organic Chemistry Tutor", "Arc Length of a Circle Formula - Sector Area, Examples, Radians", YT + "C9z3FXS7nlo", "Arc length, sector area and radians.", False),
+    ("Brian McLogan", "Find the center and radius of a circle by completing the square", YT + "0iDCLcrCqwE", "Rewriting a circle's equation to read its center and radius.", False),
+    ("Penguin SAT Prep", "Every SAT Circle Rule in 14 Minutes", YT + "seaJGoBzcnM", "Inscribed angles, tangents, chords and circle equations.", False),
+    ("James Lu SAT", "How to solve Unit Circle questions on the SAT", YT + "f315tX5MYYE", "The unit circle questions that show up at the hard end of Module 2.", False),
+    ("Khan Academy", "Showing relationship between cosine and sine of complements", YT + "BLQNL_UGONg", "Why sin x equals cos(90° − x).", False),
+    ("Mario's Math Tutoring", "Surface Area and Volume Review", YT + "eBAq_caikJ4", "Area and volume formulas for the common solids.", False),
+    ("The SAT Gamified", "Every Math Formula You Need to Memorize for the SAT", YT + "TIJGLawaa2w", "The formulas that aren't on the reference sheet.", False)]),
+  ("grammar", "Reading and Writing: grammar",
+   "Standard English conventions: punctuation, verbs and transitions.",
+   [("James Lu SAT", "The Last SAT Punctuation Guide You'll Need", YT + "WL61t23IOyE", "Commas, semicolons, colons and dashes, in order of how often they're tested.", True),
+    ("James Lu SAT", "Must Know SAT Grammar Patterns", YT + "hSCNS0PJnZg", "The patterns behind most grammar questions.", False),
+    ("James Lu SAT", "Why SAT Verb Questions are Easy (New Strategy)", YT + "-qK1rXOFFVI", "Subject-verb agreement and tense.", False),
+    ("James Lu SAT", "Never Miss Another SAT Transition Question", YT + "BhDFdrPA368", "Reading the relationship between two sentences before choosing a transition.", False),
+    ("Rishab Jain", "Every SAT Grammar Rule in 15 Minutes", YT + "NLz8CRdMvuI", "A fast review of every rule.", False)]),
+  ("reading", "Reading and Writing: reading",
+   "Vocabulary, inferences, structure, evidence and paired passages.",
+   [("The SAT Gamified", "All of SAT Reading & Writing in 22 Minutes (2026)", YT + "jTkfge6FeE8", "Every question type in one sitting.", False),
+    ("James Lu SAT", "How to Solve Hard SAT Reading Questions Easily", YT + "dUl1Hmgx-NE", "How to handle the dense passages in Module 2.", True),
+    ("James Lu SAT", "Improve your SAT Reading OVERNIGHT (actually works)", YT + "NBECQxDBQQs", "A reading routine for the whole section.", False),
+    ("James Lu SAT", "The SAT Vocab Strategy Nobody Teaches You", YT + "-9z5qNcm3ck", "Words in Context: predict the word before you look at the choices.", False),
+    ("Penguin SAT Prep", "SAT English Hacks | Inferences", YT + "ECkeeyvgiy0", "Completing the text with the one conclusion the passage supports.", False),
+    ("Penguin SAT Prep", "English SAT Hacks | Structure & Purpose", YT + "fAHc6HnySgE", "Main purpose, overall structure and underlined-sentence questions.", False),
+    ("Penguin SAT Prep", "SAT English Hacks | Rhetorical Synthesis", YT + "G1QkmrTR1i0", "Choosing the bullet-point answer that matches the stated goal.", False),
+    ("Penguin SAT Prep", "SAT English Hacks | Cross Text Connections", YT + "BikLpKp0TpQ", "How one author would respond to the other.", False),
+    ("SAT Mastermind", "Digital SAT: Command of Quantitative Evidence (GRAPHS)", YT + "J7Ka3-JwGxY", "Matching a claim to the right part of a graph or table.", False)]),
+  ("walkthroughs", "Full walkthroughs and official practice",
+   "Watching someone solve hard questions live, plus the free official course.",
+   [("James Lu SAT", "Attempting Every Hard SAT Math Question in One Sitting (Full Stream)", YT + "Kap5CP7QNhU", "Hours of hard official questions, solved out loud.", False),
+    ("Khan Academy", "Official Digital SAT Prep (course)", "https://www.khanacademy.org/digital-sat", "College Board's free official course, with lessons and practice for every skill.", False)]),
+]
+
+
+def resources_page():
+    jump = '<nav class="res-jump" aria-label="Topics">' + "".join('<a href="#' + k + '">' + E(t) + "</a>" for k, t, _, _ in RESOURCES) + "</nav>"
+    secs = ""
+    for k, t, intro, items in RESOURCES:
+        lis = "".join('<li><a href="' + E(u) + '" target="_blank" rel="noopener">' + E(title) + '</a> <span class="res-by">' + E(by) + "</span>" +
+                      (' <span class="res-star">Start here</span>' if star else "") + "<p>" + E(note) + "</p></li>" for by, title, u, note, star in items)
+        secs += sheet('<p class="res-intro">' + E(intro) + '</p><ul class="res-list">' + lis + "</ul>", h2=E(t), id_=k)
+    n = sum(len(x[3]) for x in RESOURCES)
+    body = sheet('<p class="res-intro">Free videos that explain SAT topics, for when a Margin question uses something you haven\'t learned yet. '
+                 'Each link opens in a new tab. Margin didn\'t make these videos and isn\'t connected to their creators; they\'re just the clearest ones we found.</p>' + jump) + secs + cta(
+        "Then practice it", "Once a video makes sense, try the same skill on harder questions.", "/#bank", "Open the question bank", ("/#concepts", "Concept drills"))
+    path = "/resources/"
+    wr("resources/index.html", page(path, "Free SAT Video Resources: Regression, Desmos, Geometry and More | Margin",
+                                    clip("A list of " + str(n) + " free videos that explain digital SAT topics: Desmos regression (James Lu), algebra, advanced math, data analysis, geometry, trigonometry, grammar and reading.", 160),
+                                    "Video resources", "Videos that explain each SAT topic, starting with regression.", body, nav_on=path))
+    return [path]
+
+
 # ------------------------------------------------------------------ sitemap
 def sitemap(paths):
     urls = ["/", "/paper/"] + paths
-    pri = {"/": "1.0", "/sat-practice-tests/": "0.9", "/sat-question-bank/": "0.9", "/sat-math-concepts/": "0.8", "/paper/": "0.7"}
+    pri = {"/resources/": "0.8", "/": "1.0", "/sat-practice-tests/": "0.9", "/sat-question-bank/": "0.9", "/sat-math-concepts/": "0.8", "/paper/": "0.7"}
     body = "".join("<url><loc>" + SITE + u + "</loc><lastmod>" + TODAY + "</lastmod>" + ("<priority>" + pri[u] + "</priority>" if u in pri else "") + "</url>\n" for u in urls)
     wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">\n' + body + "</urlset>\n")
     return urls
 
 
 if __name__ == "__main__":
-    paths = tests_page() + bank_page() + concept_pages() + guide_page() + about_page() + privacy_page()
+    paths = tests_page() + bank_page() + concept_pages() + guide_page() + about_page() + privacy_page() + resources_page()
     urls = sitemap(paths)
     print("built", len(paths), "pages;", len(urls), "URLs in sitemap.xml")
