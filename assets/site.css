@@ -1,4 +1,4 @@
-/* Margin landing pages. Loaded after app.css, which supplies the tokens, band, sheets, buttons and footer. */
+/* Margin landing pages (v2). Loaded after app.css, which supplies the tokens, band, sheets, buttons and footer. */
 .static .nav{display:flex}
 .static .menubtn{display:none}
 .static .bar .btn{flex:none;margin:0 0 0 auto}
