@@ -3292,10 +3292,15 @@ Track.start();
     var a = document.getElementById("app");
     a.innerHTML = '<div class="loadfail"><h1 style="font-weight:600">Margin couldn\u2019t load the tests.</h1><p>Check your connection, then try again.</p><button class="btn primary" type="button" onclick="location.reload()">Try again</button></div>';
   }
+  var started = false;
+  /* never leave a blank page: if the app hasn't started in 8 seconds, show the static home page */
+  setTimeout(function(){ if(!started) document.documentElement.classList.remove("nopre"); }, 8000);
   function go(){
-    fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(d){ window.__MARGIN_DATA = d; window.__marginApp(); })
-      .catch(function(){ if(++tries < 3) setTimeout(go, 700 * tries); else fail(); });
+    /* retries skip the browser cache, in case it kept a bad copy from a half-finished deploy */
+    var u = tries ? url + "?r=" + Date.now() : url;
+    fetch(u, tries ? {cache: "reload"} : {}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){ window.__MARGIN_DATA = d; started = true; window.__marginApp(); })
+      .catch(function(e){ if(started){ console.error(e); fail(); return; } if(++tries < 4) setTimeout(go, 700 * tries); else fail(); });
   }
   go();
 })();
