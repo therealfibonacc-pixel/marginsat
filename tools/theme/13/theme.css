@@ -55,3 +55,5 @@
 .bcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:760px;margin-top:0;padding:24px 26px;border-radius:14px;background:#fbe7ea}.bcta b{font-size:var(--t1)}.shell .band .by-l a{color:#fff!important}
 /* tables on the test screen get their grid lines back */
 .bb table.data{border-collapse:collapse;margin:0 auto 18px;font-size:15px}.bb table.data caption{padding-bottom:8px;font-weight:700}.bb table.data th,.bb table.data td{border:1px solid #8f8f8f;padding:8px 14px;text-align:center}
+
+.bfig{margin:0 0 24px}.bp .bfig img{display:block;width:100%;max-width:470px;border:1px solid #e6d5d9}.bp .bans{margin:-8px 0 26px}.bp .bans summary{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.bp .bans[open] summary{margin-bottom:4px}.bp .bans p{padding:14px 18px;background:#faf3f4;border-radius:8px}.bp code{font:600 .92em ui-monospace,Menlo,monospace;background:#faf3f4;padding:2px 5px;border-radius:4px}
