@@ -1,0 +1,26 @@
+.lk{position:relative}
+.lk.big{margin-top:30px}
+.lk.big label{display:block;margin-bottom:10px;font-size:var(--t2);font-weight:650}
+.lr{display:flex}
+.lk input{flex:1;width:100%;min-height:48px;padding:0 16px;border:2px solid #000;border-right:0;border-radius:8px 0 0 8px;background:#fff;color:#000;font:inherit;font-size:19px}
+.lk input::placeholder{color:#595959;opacity:1}
+.lk button{display:flex;align-items:center;gap:10px;padding:0 14px;border:2px solid #000;border-radius:0 8px 8px 0;background:#000;color:#fff;font:inherit;font-weight:700}
+.lk button:hover{background:#333}.lk svg{width:24px;height:24px}
+.lk.big input{min-height:76px;padding:0 24px;border:0;font-size:clamp(24px,3vw,32px)}
+.lk.big button{padding:0 28px;border:0;font-size:22px}
+.shell .band .lk.big input:focus-visible{outline:4px solid #000;outline-offset:3px}
+.ll{position:absolute;z-index:70;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;color:#000;border:2px solid #000;border-radius:8px;min-width:min(420px,88vw)}
+.ll li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:6px 14px;border-radius:5px;cursor:pointer}
+.ll li b{font-weight:650}.ll li span{flex:none;color:#4a4a4a;font-size:17px}
+.ll li:hover,.ll li[aria-selected=true]{background:#7a1f33;color:#fff}.ll li:hover span,.ll li[aria-selected=true] span{color:#fff}
+.ll .none{cursor:default}.ll .none:hover{background:none;color:#000}
+.sug{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sug button{min-height:46px;padding:0 18px;border:2px solid #fff;border-radius:23px;background:none;color:#fff;font:inherit;font-weight:600}
+.sug button:hover{background:#fff;color:#000}
+.shell .bar .lk{width:230px}.shell .bar .gn{flex:none}
+.shell .bar .lk .ll{right:auto}
+.azs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+.azs h3{font-size:var(--t2);padding-bottom:8px;border-bottom:3px solid #000}
+.az{padding-top:16px}.az h4{font-size:var(--t-1);color:var(--ink-3);font-weight:600}
+.az button{display:block;width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--accent-ink);font:inherit;font-weight:650;line-height:1.25;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.az button:hover{text-decoration-thickness:3px}

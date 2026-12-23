@@ -1,0 +1,20 @@
+<section class="sheet be"><div class="row"><label for="bp" style="margin:0">Post</label><select class="inp" id="bp" style="width:auto;max-width:100%"></select><button class="btn" id="bn" type="button">New post</button><button class="btn quiet" id="bd" type="button">Delete post</button></div>
+<label for="bt">Title</label><input class="inp" id="bt" maxlength="120"><label for="bdt">Date</label><input class="inp" id="bdt" type="date" style="width:auto"><label for="bb">Post</label><textarea class="inp" id="bb" rows="14"></textarea>
+<p class="fine" style="margin-top:8px">Leave a blank line between paragraphs. Use ## for a heading, - for a list, **bold**, *italic*, and [words](https://link) for a link.</p>
+<label for="bi">Add an image</label><input id="bi" type="file" accept="image/png,image/jpeg,image/webp"><p id="bm" role="status" style="margin-top:12px"></p></section>
+<section class="sheet"><header class="sh"><h2>Preview</h2></header><article class="post doc bp" id="bv"></article></section>
+<section class="sheet"><header class="sh"><h2>Put it on the live site</h2></header><p>Copy the posts, open <b>assets/posts.json</b> in the GitHub repo, press the pencil, replace everything in it, and commit.</p><p style="margin:14px 0"><button class="btn primary" id="bc" type="button">Copy posts</button> <a class="btn" href="/blog/">See the blog</a></p><label for="bo" class="sr">Posts file</label><textarea class="inp" id="bo" rows="4" readonly style="width:100%"></textarea></section>
+<script>{/*POSTJS*/
+const $=i=>document.getElementById(i);let L=[],n=0;const say=t=>{$("bm").textContent=t},now=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const list=()=>{$("bp").textContent="";L.forEach((p,i)=>{const o=new Option(p.title||"Untitled",i);$("bp").add(o)});if(!L.length)$("bp").add(new Option("No posts yet",""));$("bp").value=L.length?n:""};
+const view=()=>{const p=L[n];$("bv").innerHTML=p?"<h2>"+hx(p.title||"Untitled")+"</h2>"+post(p):"<p>Nothing yet.</p>"};
+const save=()=>{try{localStorage.setItem(KP,JSON.stringify(L));say("Saved in this browser.")}catch(e){say("Too big to save here. Use fewer or smaller images.")}$("bo").value=JSON.stringify(L);view()};
+const fill=()=>{const p=L[n]||{title:"",date:now(),body:""};$("bt").value=p.title;$("bdt").value=p.date;$("bb").value=p.body;$("bd").disabled=!L[n];list();view()};
+const cur=()=>{if(!L[n]){L.unshift({title:"",date:$("bdt").value||now(),body:"",images:[]});n=0;$("bd").disabled=false}return L[n]};
+$("bt").oninput=()=>{cur().title=$("bt").value;save();list()};$("bdt").oninput=()=>{cur().date=$("bdt").value;save()};$("bb").oninput=()=>{cur().body=$("bb").value;save();list()};
+$("bp").onchange=()=>{n=+$("bp").value||0;fill()};$("bn").onclick=()=>{L.unshift({title:"",date:now(),body:"",images:[]});n=0;save();fill();$("bt").focus()};
+let sure=0;$("bd").onclick=()=>{if(!sure){sure=1;$("bd").textContent="Really delete?";setTimeout(()=>{sure=0;$("bd").textContent="Delete post"},3000);return}sure=0;$("bd").textContent="Delete post";L.splice(n,1);n=0;save();fill()};
+$("bi").onchange=()=>{const f=$("bi").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onerror=()=>say("That image couldn’t be read.");i.onload=()=>{const k=Math.min(1,1100/i.width),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const p=cur();p.images=p.images||[];p.images.push(c.toDataURL("image/jpeg",.82));p.body=(p.body?p.body.trimEnd()+"\n\n":"")+"[image "+p.images.length+"]\n\n";$("bb").value=p.body;$("bi").value="";save();list()};i.src=r.result};r.readAsDataURL(f)};
+$("bc").onclick=async()=>{$("bo").select();try{await navigator.clipboard.writeText($("bo").value);$("bc").textContent="Copied"}catch(e){$("bc").textContent="Selected, now press copy"}setTimeout(()=>{$("bc").textContent="Copy posts"},2500)};
+loadP().then(l=>{L=l;$("bo").value=JSON.stringify(L);fill()});
+}</script>

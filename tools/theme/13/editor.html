@@ -1,0 +1,28 @@
+<style>
+.se{display:grid;gap:0;margin:0;padding:0;list-style:none}.se li{display:grid;grid-template-columns:minmax(120px,1fr) 60px 150px minmax(0,1.4fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.se input[type=color]{width:52px;height:46px;padding:3px;border:2px solid var(--line-2);border-radius:9px;background:#fff;cursor:pointer}
+.se .pv{display:flex;align-items:center;justify-content:center;height:56px;font-size:25px;font-weight:800;letter-spacing:-.03em;overflow:hidden;white-space:nowrap}.se .pv img{max-width:150px;max-height:50px}
+.se input[type=file]{width:100%;font:inherit;font-size:16px}.se .btn{white-space:nowrap}
+.sj{width:100%;height:120px;font:14px/1.4 ui-monospace,Menlo,monospace!important}
+@media (max-width:760px){.se li{grid-template-columns:1fr 60px}.se .pv{grid-column:1/-1;justify-content:flex-start}.se li > :nth-child(4){grid-column:1/-1}}
+</style>
+<section class="sheet"><ul class="se" id="se"></ul><div class="row" style="margin-top:18px"><button class="btn" id="se-add" type="button">Add a school</button><button class="btn quiet" id="se-reset" type="button">Start over</button><a class="btn primary" href="/">See it on the home page</a></div><p id="se-msg" role="status" style="margin-top:12px"></p></section>
+<section class="sheet"><header class="sh"><h2>Put it on the live site</h2></header><p>Copy the settings, open <b>assets/schools.json</b> in the GitHub repo, press the pencil, replace everything in it, and commit. Your images are inside the settings, so it’s one file.</p><p style="margin:14px 0"><button class="btn primary" id="se-copy" type="button">Copy settings</button></p><label for="se-out" class="sr">Settings</label><textarea class="sj" id="se-out" readonly></textarea><p class="fine" style="margin-top:10px">Only use images you’re allowed to use.</p></section>
+<script>{
+const K="m:schools",$=i=>document.getElementById(i);let L=[];
+const read=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
+const say=t=>{$("se-msg").textContent=t};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(L));say("Saved in this browser.")}catch(e){say("Those images are too big to save here. Try smaller ones.")}$("se-out").value=JSON.stringify(L)};
+const pv=(el,x)=>{el.textContent="";if(x.image){const i=new Image();i.src=x.image;i.alt=x.name;el.append(i)}else{el.style.color=x.color;el.textContent=x.name}};
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{if(f.type==="image/svg+xml"){f.size>150000?no(Error("big")):ok(r.result);return}const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,400/i.width,140/i.height),c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/png"))};i.src=r.result};r.readAsDataURL(f)});
+const draw=()=>{const u=$("se");u.textContent="";L.forEach((x,n)=>{const li=document.createElement("li");
+li.innerHTML='<input class="inp" aria-label="School name" maxlength="40"><input type="color" aria-label="Color"><div class="pv"></div><input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-label="Image"><button class="btn sm" type="button"></button>';
+const [nm,co,p,fi,b]=li.children;nm.value=x.name;co.value=x.color;co.setAttribute("aria-label","Color for "+x.name);fi.setAttribute("aria-label","Image for "+x.name);pv(p,x);b.textContent=x.image?"Remove image":"Remove school";
+nm.oninput=()=>{x.name=nm.value;pv(p,x);save()};co.oninput=()=>{x.color=co.value;pv(p,x);save()};
+fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{x.image=await shrink(f);save();draw()}catch(e){say("That image couldn’t be read. Use a PNG, JPG, WebP, or an SVG under 150 KB.")}};
+b.onclick=()=>{if(x.image)x.image="";else L.splice(n,1);save();draw()};u.append(li)})};
+$("se-add").onclick=()=>{L.push({name:"New school",color:"#1d1215",image:""});save();draw()};
+$("se-reset").onclick=()=>{try{localStorage.removeItem(K)}catch(e){}load(true)};
+$("se-copy").onclick=async()=>{$("se-out").select();try{await navigator.clipboard.writeText($("se-out").value);$("se-copy").textContent="Copied"}catch(e){$("se-copy").textContent="Selected, now press copy"}setTimeout(()=>{$("se-copy").textContent="Copy settings"},2500)};
+const load=async fresh=>{L=(!fresh&&read())||await fetch("/assets/schools.json").then(r=>r.json()).catch(()=>[]);draw();$("se-out").value=JSON.stringify(L);if(fresh)say("Back to the live version.")};load();
+}</script>

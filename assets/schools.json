@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Harvard",
+  "color": "#a51c30",
+  "image": ""
+ },
+ {
+  "name": "Yale",
+  "color": "#00356b",
+  "image": ""
+ },
+ {
+  "name": "UMass Amherst",
+  "color": "#881c1c",
+  "image": ""
+ },
+ {
+  "name": "Stanford",
+  "color": "#8c1515",
+  "image": ""
+ },
+ {
+  "name": "University of Washington",
+  "color": "#4b2e83",
+  "image": ""
+ },
+ {
+  "name": "MIT",
+  "color": "#750014",
+  "image": ""
+ },
+ {
+  "name": "Brown",
+  "color": "#4e3629",
+  "image": ""
+ },
+ {
+  "name": "Dartmouth",
+  "color": "#00693e",
+  "image": ""
+ },
+ {
+  "name": "Penn",
+  "color": "#011f5b",
+  "image": ""
+ },
+ {
+  "name": "UBC",
+  "color": "#002145",
+  "image": ""
+ }
+]

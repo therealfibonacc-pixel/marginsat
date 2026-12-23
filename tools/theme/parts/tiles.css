@@ -1,0 +1,13 @@
+@media (min-width:621px){
+  .shell .tlist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:dense;gap:14px;border:0}
+  .shell .trow,.shell .trow:first-child,.shell .tlist > .trow:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:206px;padding:20px 18px 16px;border:0;border-radius:var(--r);background:var(--tile);transition:background-color .12s}
+  .shell .trow:hover{background:var(--tile-h)}
+  .shell .trow b{font-size:24px;line-height:1.08;white-space:normal}
+  .shell .trow .tm{margin-top:8px;color:var(--ink-2)}.shell .trow .tm-x{display:none}
+  .shell .trow .td{display:block;height:0;overflow:hidden}
+  .shell .trow .tv{text-align:left}.shell .trow .tv.muted{display:none}
+  .shell .trow .ta{margin-top:auto;width:100%}.shell .trow .ta .btn:first-child{flex:1;min-width:0;padding-inline:8px}
+  .shell .trow .btn.icon:hover{background:#fff}
+  .shell .tlist .drawer{grid-column:1/-1;margin:0}
+}
+@media (max-width:980px) and (min-width:621px){.shell .tlist{grid-template-columns:repeat(3,minmax(0,1fr))}}
