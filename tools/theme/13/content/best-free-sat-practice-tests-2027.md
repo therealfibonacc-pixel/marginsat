@@ -1,8 +1,8 @@
+I'm Lamai. I'm going to Harvard on a full ride, and these are my thoughts on where to practice for the SAT.
+
 There's a massive amount of SAT prep on the internet, both paid and free, and it can be overwhelming to decide where to actually spend your study time. Is it worth dropping hundreds of dollars on a subscription? Are the free tests realistic enough to move your score?
 
 You can get everything you need for free. Below are the three resources I'd use, what each one does best, and where each one falls short.
-
-> One thing to know first: I made Margin, the site in the number one spot, so I'm biased. I've tried to be fair about when the other two are the better choice, because you should really be using all three.
 
 ## The best free digital SAT practice, compared
 
@@ -15,7 +15,7 @@ You can get everything you need for free. Below are the three resources I'd use,
 
 This one clears the competition by a large margin. Literally, because it's [Margin](/).
 
-One of the biggest traps in SAT prep is what I call **question slide**. You breeze through practice sets that feel manageable, or even a little easy, and you start feeling confident. Then test day hits, Math Module 2 throws a curveball, and you're completely stuck. Margin is built to fix that. Its [five practice tests](/sat-practice-tests/) and most of its question bank are a step harder than the real SAT, so the actual test feels like a step down and you've already seen the killer questions.
+One of the biggest traps in SAT prep is what I call **question slide**. You breeze through practice sets that feel manageable, or even a little easy, and you start feeling confident. Then test day hits, Math Module 2 throws a curveball, and you're completely stuck. I built Margin to fix that. Its [five practice tests](/sat-practice-tests/) and most of its question bank are a step harder than the real SAT, so the actual test feels like a step down and you've already seen the killer questions.
 
 ### What you get
 
