@@ -108,6 +108,7 @@ def build(n,pw,live=False):
     x=rep(x,'\nS.route = parseHash();\nif(document.querySelector("#app [data-pre]"))','\n'+layer+'\nS.route = parseHash();\nif(document.querySelector("#app [data-pre]"))')
     x=re.sub(r'BANKMETA\.index\.length \+ (?=["\'])','BANKMETA.index.length.toLocaleString("en-US") + ',x).replace(' + " hard questions, by skill',' + " questions, by skill')
     x=recount(x)
+    import hashlib; bv=hashlib.md5(open(R+'/bank/bank.json','rb').read()).hexdigest()[:8]; assert x.count('fetch("bank/bank.json"')==1; x=x.replace('fetch("bank/bank.json"','fetch("bank/bank.json?v='+bv+'"')
     open(out+'/index.html','w').write(x)
     srv,port=serve(out); b=pw.chromium.launch(executable_path='/usr/bin/google-chrome'); c=b.new_context(viewport={'width':1366,'height':900}); pg=c.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.route(re.compile(r'https://.*'),lambda r:r.abort())

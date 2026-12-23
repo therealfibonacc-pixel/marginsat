@@ -80,6 +80,31 @@
 .legal p,.legal li{max-width:68ch}
 .legal .updated{color:var(--ink-3);font-size:var(--t-1)}
 
+/* Dec 2026 plain redesign, landing-page parts (app.css carries the rest) */
+body.static .ex{padding:0 0 14px;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--line)}
+body.static .exs{gap:14px}
+body.static .ex-lv,body.static .ex-src{font-size:15px;letter-spacing:0}
+body.static .ex-lv i{display:none}
+body.static .ex-psg,body.static .ex-stem{font-size:15px}
+body.static .ex-ch li{padding:2px 0;border-radius:0;background:none;box-shadow:none}
+body.static .ex-ch li > b{box-shadow:none;width:auto;height:auto;font-size:15px;font-weight:600;color:var(--ink)}
+body.static .ex summary{font-weight:400;text-decoration:underline;text-underline-offset:2px}
+body.static .ex summary::after{display:none}
+body.static .ex-ans{padding:0;border-radius:0;background:none;box-shadow:none;color:var(--ink)}
+body.static .kv th,body.static .kv td{padding:5px 12px 5px 0}
+body.static .kv thead th,body.static .kv tr.grp th{font-size:15px;letter-spacing:0}
+body.static .tiers{gap:4px 24px}
+body.static .tiers div{padding:0;border-radius:0;background:none;display:block}
+body.static .tiers b,body.static .tiers span,body.static .tiers small{font-size:15px;letter-spacing:0;font-weight:400}
+body.static .tiers b{font-weight:600;margin-right:6px}
+body.static .tiers small{display:block;color:var(--ink-3)}
+body.static .ticks li{padding-left:18px;color:var(--ink)}
+body.static .ticks li::before{content:"\2013";border:0;width:auto;height:auto;transform:none;top:0;left:0}
+body.static .cta h2{font-size:15px;letter-spacing:0}
+body.static .cta{justify-content:flex-start}
+body.static .legal .updated,body.static .trow .tm,body.static .cn-grid .cn-card .cn-m{font-size:15px}
+body.static .bar > .btn{display:none}
+body.static .ex{border-bottom:1px dashed #b9b9b9}
 /* resources page */
 .res-intro{max-width:68ch;margin:0 0 14px}
 .res-jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
