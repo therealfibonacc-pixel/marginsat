@@ -1,0 +1,1 @@
+{"title": "3 of these 4 are lying", "seconds": 33.0, "cover_ms": 600, "master": "aresample=192000,alimiter=limit=0.80:attack=4:release=90:level=false,aresample=48000"}

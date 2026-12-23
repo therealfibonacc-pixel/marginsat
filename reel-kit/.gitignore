@@ -1,0 +1,8 @@
+models/
+out/
+build/
+__pycache__/
+*.so
+takes/
+st.jpg
+character_sheet.png

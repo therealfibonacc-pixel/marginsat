@@ -1,0 +1,21 @@
+# Third-party pieces
+
+Fonts are included in `fonts/`. They were converted to TTF, and their internal names were given an X so they can't clash with installed copies.
+
+| Font | Used for | License |
+|---|---|---|
+| Fraunces | narrator captions, titles | SIL Open Font License 1.1, `fonts/OFL-fraunces.txt` |
+| Fredoka | character captions, puffy letters | SIL Open Font License 1.1, `fonts/OFL-fredoka.txt` |
+| Caveat | handwriting | SIL Open Font License 1.1, `fonts/OFL-caveat.txt` |
+| STIX Two Text | printed math | SIL Open Font License 1.1, `fonts/OFL-stix-two-text.txt` |
+
+Voice engines are not included. `setup.sh --voices` downloads them from their own releases.
+
+| Engine | Used for | License |
+|---|---|---|
+| Kokoro v1.0 | calculus Reel voices, reference clips | Apache 2.0 |
+| Pocket TTS by Kyutai | noir voices for 4, 8, 9 and 12 | CC BY 4.0 for the model. Credit: Kyutai |
+| Supertonic by Supertone | noir detective | MIT for the code, OpenRAIL-M for the model |
+| Whisper base.en by OpenAI | checking that lines are clear | MIT |
+
+The two reference clips named `loona` and `bria` come with the Pocket TTS download and are not stored here. The voices in both Reels are computer-generated, so turn on Instagram's AI label when posting.
