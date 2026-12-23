@@ -7,6 +7,8 @@ Everything needed to rebuild Margin's animated Reels: characters, scenes, voices
 | Never use calculus on the SAT | `reels/01-x-calculus` | 34.5 s | x says he's three. A pencil uses calculus on him anyway. |
 | 3 of these 4 are lying | `reels/02-noir-lineup` | 33 s | A pencil detective interrogates four answer choices. |
 | This pigeon doubles every second | `reels/03-doubling-pigeon` | 18.5 s, loops | One 3D pigeon becomes 8,192 in an SAT room, until the glass goes. |
+| How to solve 1 + 1 on the SAT | `reels/04-one-plus-one` | 20 s | A pigeon professor proves it with calculus while a tiny chick panics. |
+| 4 ways to cheat on the SAT | `reels/05-four-ways-to-cheat` | 26 s | Three doomed schemes, and one that is just studying. |
 
 ![Frames from the calculus Reel](reels/01-x-calculus/preview.jpg)
 ![Frames from the noir Reel](reels/02-noir-lineup/preview.jpg)
@@ -36,6 +38,8 @@ python3 render.py 02-noir-lineup     # -> out/02-noir-lineup.mp4
 Each takes about two to three minutes on two CPU cores. No graphics card is needed. The output is 1080 x 1920, 30 fps, ready to post. For the cover, use the first frame of the calculus Reel and the frame at 0.6 s of the noir Reel.
 
 The pigeon Reel is 3D and works differently, so it has its own scripts. Run `./setup.sh` once, then `./build.sh`, inside `reels/03-doubling-pigeon`. A full render takes about 25 to 60 minutes on two cores. [Its README](reels/03-doubling-pigeon/README.md) covers the rest, including the pigeon model.
+
+The two classroom Reels, 04 and 05, share a 3D pigeon, chick and classroom in `classroom/`. Inside that folder, run `./setup.sh` once, then `./render.sh ../reels/04-one-plus-one` or `./render.sh ../reels/05-four-ways-to-cheat`. Each takes about 20 to 30 minutes on two cores. [Its README](classroom/README.md) covers the rest.
 
 Handy extras for the first two:
 

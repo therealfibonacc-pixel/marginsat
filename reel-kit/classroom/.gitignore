@@ -1,0 +1,9 @@
+render.so
+__pycache__/
+models/
+parts/
+out.mp4
+mix.wav
+s_*.jpg
+sheet*.jpg
+*_test.png

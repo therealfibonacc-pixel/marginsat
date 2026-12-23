@@ -28,3 +28,11 @@ The two reference clips named `loona` and `bria` come with the Pocket TTS downlo
 | Kokoro v1.0 | narrator (downloaded by its `setup.sh`) | Apache 2.0 |
 | FluidR3 GM soundfont | orchestra (installed by its `setup.sh`) | MIT |
 | Grieg, "In the Hall of the Mountain King" (1875) | the tune | public domain, arrangement written for the Reel |
+
+## Used only by the classroom Reels (04 and 05)
+
+| Piece | Used for | License |
+|---|---|---|
+| Inter Display | captions and stamps | SIL Open Font License 1.1, `classroom/fonts/OFL-inter.txt` |
+| Kokoro v1.0 | the pigeon (downloaded by `classroom/setup.sh voices`) | Apache 2.0 |
+| Supertonic by Supertone | the chick (downloaded the same way) | MIT for the code, OpenRAIL-M for the model |
