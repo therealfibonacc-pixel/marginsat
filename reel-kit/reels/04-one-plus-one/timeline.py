@@ -18,7 +18,7 @@ WORDS=[]
 for k,ch in TXT.items():
   ws=[(w,i) for i,x in enumerate(ch) for w in x.split()];wt=[len(w)+1.6 for w,_ in ws];s=sum(wt);t=c[k]
   for (w,i),g in zip(ws,wt):WORDS.append((w,t,t+D[k]*g/s,k,i));t+=D[k]*g/s
-HW=[];ws="How to solve one plus one on the S A T".split();wt=[len(w)+1.4 for w in ws];t=c['hook']
+HW=[];ws="How to solve one plus one on the S A T".split();wt=[len(w)+1.4+(1.8 if len(w)==1 else 0) for w in ws];t=c['hook']
 for w,g in zip(ws,wt):HW.append((w,t));t+=D['hook']*g/sum(wt)
 N=int(c['end']*30)
 def amp(keys):

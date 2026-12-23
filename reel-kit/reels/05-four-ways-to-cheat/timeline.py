@@ -16,7 +16,7 @@ CAMK={'A':'A','B0':'B','D1':'C','K':'B','D2':'C','Q':'C','N':'A','G':'C','S':'B'
 TXT={'hook':["Four ways","to cheat","on the SAT."],'wrk':["One of them","works."],'dis':["Use a","disguise."],'kev':["Kevin."],'no':["No."],'cal':["Sneak in a","calculator."],'giv':["They give","you one."],'cop':["Copy your","neighbor."],'cpy':["He's copying","you."],'brn':["Put every answer","in your brain."],'stp':["We can't","stop that one."],'stu':["So... studying?"],'kvd':["Keep your","voice down."]}
 WORDS=[]
 for k,ch in TXT.items():
-  ws=[(w,i) for i,x in enumerate(ch) for w in x.split()];wt=[len(w)+1.6+(2.2 if w=='SAT.' else 0) for w,_ in ws];s=sum(wt);t=c[k]
+  ws=[(w,i) for i,x in enumerate(ch) for w in x.split()];wt=[len(w)+1.6+(10.4 if w=='SAT.' else 0) for w,_ in ws];s=sum(wt);t=c[k]
   for (w,i),g in zip(ws,wt):WORDS.append((w,t,t+D[k]*g/s,k,i));t+=D[k]*g/s
 ST=[('CAUGHT',c['st1'],'D2',(205,28,44),1180,-10),('POINTLESS',c['st2'],'Q',(205,28,44),1090,8),('CAUGHT x2',c['st3'],'N',(205,28,44),770,-7),('LEGAL',c['st4'],'S',(24,128,70),1240,-9)]
 N=int(c['end']*30)

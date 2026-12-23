@@ -89,6 +89,7 @@ rv=lambda x:np.stack([fftconvolve(x[:,j],ir[:,j])[:n] for j in(0,1)],1)
 am=np.stack([lp(rng.normal(size=n),420,1) for _ in(0,1)],1)*.0030
 for z in(c['K']+.02,c['S']-.01):i=int(z*SR);mu[i:i+int(.03*SR)]*=np.linspace(1,0,int(.03*SR))[:,None];j=int((c['Q'] if z<10 else c['C4'])*SR);mu[i+int(.03*SR):j]=0
 e_=np.convolve(np.abs(vo).max(1)[::48],np.ones(120)/120,'same');cv=np.interp(np.arange(n),np.arange(len(e_))*48,np.clip(e_/.10,0,1));mu*=(1-.45*cv)[:,None];fx*=(1-.35*cv)[:,None]
+dk=np.ones(n);i=int((c['cal']-.03)*SR);j=int((c['cal']+.62)*SR);r_=int(.05*SR);dk[i:j]=.45;dk[i-r_:i]=np.linspace(1,.45,r_);dk[j:j+r_]=np.linspace(.45,1,r_);mu*=dk[:,None];fx*=dk[:,None] # keep 'sneak in' clear of the chalk
 bed=mu*.75+.04*rv(mu)+fx*.62+.10*rv(fx)+am;bed=np.tanh(bed*1.5)/1.5
 x=vo*1.25+.065*rv(vo)+bed;x=x[:int(d*SR)];x[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR))[:,None];pk=np.abs(x).max();sf.write(os.path.join(HERE,'mix.wav'),x/pk*.92,SR);print('peak',round(pk,2),'len',round(len(x)/SR,2))
 v_=lambda b,a,z:round(20*np.log10(np.sqrt((b[int(a*SR):int(z*SR)]**2).mean())+1e-9))

@@ -59,6 +59,7 @@ STYLE.md                   pacing, acting and sound rules
 - **Change a line:** run `./setup.sh voices` once (about 550 MB of models), then
   `python3 make_voice.py pigeon "Keep your voice down." ../reels/05-four-ways-to-cheat/voice/l_kvd.wav --speed 0.85`.
   Update the caption in `timeline.py`. Timing, captions and beak movement follow the new recording by themselves.
+- **Watch two words:** type `SAT`, not `S.A.T.` The dots make the voice stop on every letter. The voice also leaves a gap inside "calculator" (before the second c), so that take was trimmed by hand.
 - **Use a real voice:** save it over the matching `l_*.wav` as 48 kHz mono.
 - **Change the acting:** edit the `P` (pigeon) or `Kk` (chick) tracks in `film.py`. Each entry is `(time, [target], speed, damping)`.
 - **Rebuild the classroom:** `./setup.sh scene`, then `python3 scene/build_classroom.py A 1 56`, `B 0.5 40` and `C 0.5 40`.
