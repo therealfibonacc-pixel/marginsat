@@ -2268,7 +2268,7 @@ const Bank = (() => {
   let items = null, loading = null, waiters = [];
   function load(){
     if(items) return Promise.resolve(items);
-    if(!loading) loading = fetch("bank/bank.json", {cache:"force-cache"}).then(r => { if(!r.ok) throw new Error("bank " + r.status); return r.json(); })
+    if(!loading) loading = fetch("bank/bank.json?v=5148354e", {cache:"force-cache"}).then(r => { if(!r.ok) throw new Error("bank " + r.status); return r.json(); })
       .then(j => { items = j; const w = waiters; waiters = []; w.forEach(f => { try{ f(); }catch(e){} }); return j; })
       .catch(e => { loading = null; throw e; });
     return loading;
