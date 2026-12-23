@@ -54,6 +54,13 @@ def articles(out,page,rd):
         if p and os.path.exists(g):
             h=open(g).read(); i=h.index('The key idea'); i=h.index('</section>',i); h=h[:i]+'<p class="fine"><a href="'+p['url']+'">Read the full guide: '+e(p['title'])+'</a></p>'+h[i:]; open(g,'w').write(h)
     f=out+'/blog/index.html'; t=open(f).read(); t=t.replace('<section class="sheet" id="bl"></section>','<section class="sheet" id="bl"><ul class="bloglist">'+''.join('<li><a href="'+p['url']+'">'+e(p['title'])+'</a><p>'+e(p['desc'])+'<br>'+day(p['date'])+'</p></li>' for p in A)+'</ul></section>'); t=re.sub(r'<title>.*?</title>','<title>SAT Blog: Free Practice, Tips and Strategy | Margin</title>',t); t=re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*',lambda m:m[1]+'Guides to free digital SAT practice and strategy from the maker of Margin.',t); open(f,'w').write(t)
+    pv=hashlib.md5(open(out+'/assets/posts.json','rb').read()).hexdigest()[:8]  # a new address when posts change, so nobody sees an old list
+    for r,_,fs in os.walk(out):
+        if '/tools' in r: continue
+        for n in fs:
+            if n.endswith(('.html','.js')):
+                q=r+'/'+n; h=open(q,encoding='utf-8',errors='surrogateescape').read()
+                if 'fetch("/assets/posts.json")' in h: open(q,'w',encoding='utf-8',errors='surrogateescape').write(h.replace('fetch("/assets/posts.json")','fetch("/assets/posts.json?v='+pv+'")'))
     f=out+'/sitemap.xml'; t=open(f).read(); last=max(p.get('updated',p['date']) for p in A)
     add='<url><loc>'+site+'/blog/</loc><lastmod>'+last+'</lastmod></url>\n'+''.join('<url><loc>'+site+p['url']+'</loc><lastmod>'+p.get('updated',p['date'])+'</lastmod><priority>0.8</priority></url>\n' for p in A); t=t.replace('</urlset>',add+'</urlset>'); open(f,'w').write(t)
 def posts():
