@@ -19,3 +19,12 @@ Voice engines are not included. `setup.sh --voices` downloads them from their ow
 | Whisper base.en by OpenAI | checking that lines are clear | MIT |
 
 The two reference clips named `loona` and `bria` come with the Pocket TTS download and are not stored here. The voices in both Reels are computer-generated, so turn on Instagram's AI label when posting.
+
+## Used only by `reels/03-doubling-pigeon`
+
+| Piece | Used for | License |
+|---|---|---|
+| Anton, Inter, Gochi Hand | hook and counter, captions, chalkboard | SIL Open Font License 1.1, in that Reel's `fonts/` |
+| Kokoro v1.0 | narrator (downloaded by its `setup.sh`) | Apache 2.0 |
+| FluidR3 GM soundfont | orchestra (installed by its `setup.sh`) | MIT |
+| Grieg, "In the Hall of the Mountain King" (1875) | the tune | public domain, arrangement written for the Reel |

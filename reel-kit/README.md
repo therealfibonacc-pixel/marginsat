@@ -6,6 +6,7 @@ Everything needed to rebuild Margin's animated Reels: characters, scenes, voices
 |---|---|---|---|
 | Never use calculus on the SAT | `reels/01-x-calculus` | 34.5 s | x says he's three. A pencil uses calculus on him anyway. |
 | 3 of these 4 are lying | `reels/02-noir-lineup` | 33 s | A pencil detective interrogates four answer choices. |
+| This pigeon doubles every second | `reels/03-doubling-pigeon` | 18.5 s, loops | One 3D pigeon becomes 8,192 in an SAT room, until the glass goes. |
 
 ![Frames from the calculus Reel](reels/01-x-calculus/preview.jpg)
 ![Frames from the noir Reel](reels/02-noir-lineup/preview.jpg)
@@ -34,7 +35,9 @@ python3 render.py 02-noir-lineup     # -> out/02-noir-lineup.mp4
 
 Each takes about two to three minutes on two CPU cores. No graphics card is needed. The output is 1080 x 1920, 30 fps, ready to post. For the cover, use the first frame of the calculus Reel and the frame at 0.6 s of the noir Reel.
 
-Handy extras:
+The pigeon Reel is 3D and works differently, so it has its own scripts. Run `./setup.sh` once, then `./build.sh`, inside `reels/03-doubling-pigeon`. A full render takes about 25 to 60 minutes on two cores. [Its README](reels/03-doubling-pigeon/README.md) covers the rest, including the pigeon model.
+
+Handy extras for the first two:
 
 ```bash
 python3 render.py 02-noir-lineup --stills 0.6,5.2,20.5   # just those moments, as one picture

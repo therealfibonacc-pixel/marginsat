@@ -1,0 +1,17 @@
+models/
+frames*/
+sim
+sim.bin
+*.so
+score.wav
+mix.wav
+cnt.npy
+vt.json
+lmA.npy
+lmB.npy
+tmp_*.jpg
+tmp_out.mp4
+out_*.mp4
+c_*.jpg
+h_*.jpg
+bird_preview.png
