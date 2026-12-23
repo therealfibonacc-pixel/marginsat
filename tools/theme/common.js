@@ -13,11 +13,13 @@ const go7 = ([h, l], extra) => '<a href="' + href7(h) + '"' + curAttr(h) + ">" +
 const navMenus = () => '<nav class="gn" aria-label="Main">' + GROUPS.map(([id, l, xs]) => '<details class="g g-' + id + (groupOf(S.route.name) === id ? " on" : "") + '" name="gn"><summary>' + l + '</summary><div class="gp">' + xs.map(x => go7(x, x[2])).join("") + "</div></details>").join("") + "</nav>";
 const navRows = () => '<nav class="gr-wrap" aria-label="Main">' + GROUPS.map(([id, l, xs]) => '<div class="gr gr-' + id + '"><span class="gl">' + l + "</span>" + xs.map(x => go7(x)).join("") + "</div>").join("") + "</nav>";
 const navPhone = () => '<details class="mm"><summary>Menu</summary><nav class="mp" aria-label="Menu">' + GROUPS.map(([id, l, xs]) => "<h2>" + l + "</h2>" + xs.map(x => go7(x, x[2])).join("")).join("") + "</nav></details>";
+const INSTAGRAM = "https://www.instagram.com/marginsat_2026/";
+const IC_INSTAGRAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/></svg>';
 bar = function(){
   const nm = (S.handle || "").trim();
   const pop = S.meOpen ? '<div class="mepop" role="dialog" aria-label="Your name"><form data-form="handle" novalidate><label for="handle-in">Your name</label><div class="row"><input class="inp" id="handle-in" maxlength="24" value="' + esc(nm) + '" placeholder="First name" autocomplete="given-name"><button class="btn primary sm" type="submit">Save</button></div><p class="fine">Your tests and progress are saved in this browser.</p></form></div>' : "";
   return '<a class="skip" href="#main" data-skip>Skip to content</a><div class="bar"><a class="brand" href="#home" aria-label="Margin home">' + WORDMARK + "</a>" + (T.navHTML ? T.navHTML() : T.nav === "rows" ? navRows() : navMenus()) + (T.barExtra ? T.barExtra() : "") +
-    '<div class="tools"><a class="dc" aria-label="Discord" href="' + DISCORD + '" target="_blank" rel="noopener">' + IC_DISCORD + "<span>Discord</span></a>" +
+    '<div class="tools"><a class="dc" aria-label="Discord" href="' + DISCORD + '" target="_blank" rel="noopener">' + IC_DISCORD + '<span>Discord</span></a><a class="dc" aria-label="Instagram" href="' + INSTAGRAM + '" target="_blank" rel="noopener">' + IC_INSTAGRAM + "<span>Instagram</span></a>" +
     (T.acct && T.acct() || '<button class="me" data-act="me" aria-expanded="' + S.meOpen + '" title="' + (nm ? esc(nm) : "Add your name") + '"><span class="sr">Your name</span><span class="av" aria-hidden="true">' + (nm ? esc(nm[0].toUpperCase()) : IC_PERSON) + "</span></button>") + "</div>" + navPhone() + pop + "</div>";
 };
 footer = function(){

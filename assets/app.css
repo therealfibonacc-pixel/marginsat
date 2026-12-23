@@ -1510,6 +1510,7 @@ body:has(#app > .shell),body.static{background:var(--page,#fff);color:#161616}
   .tools .dc{padding:0 10px}
   .shell .bar,.shell .topbar.stuck .bar{min-height:64px;gap:6px}
 }
+@media (max-width:380px){.shell .tools{gap:0}.shell .tools .dc{padding:0 5px}}
 
 /* ---- page title band ---- */
 .shell .band,.shell .band.tall{position:relative;isolation:auto;overflow:visible;padding:0;background:var(--field);color:var(--field-ink)}
