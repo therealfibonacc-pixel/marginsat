@@ -59,7 +59,7 @@ def creak(d,f0,f1):
     return (bp(x,900,1250)+.7*bp(x,2100,2700)+.5*bp(x,330,460))*np.sin(np.pi*np.linspace(0,1,n))**.5*3
 put('fx',14.50,creak(.42,30,75),.34,-.2);put('fx',15.42,creak(.5,40,110),.42,.25);put('fx',16.30,creak(.42,60,190),.5,0)
 put('imp',15.0,crack(.35),.55,.1);put('imp',16.0,crack(.65),.72,.1);put('imp',16.75,crack(1.0),.95,0)
-put('coo',16.60,coo(1.18,.30,1.6),.55,.15)
+put('coo',16.79,coo(1.18,.28,1.6),.55,.15)
 # ---------- it goes
 t=tt(1.6);boom=np.sin(2*np.pi*np.cumsum(30+95*np.exp(-t*9))/SR)*np.exp(-t*2.6);put('imp',TB,boom,1.25)
 t=tt(.9);put('imp',TB,hp(rng.normal(size=len(t)),900)*(np.exp(-t*7)+.8*np.exp(-t*40)),.75)
@@ -74,27 +74,36 @@ t=tt(.42);put('imp',0,np.sin(2*np.pi*np.cumsum(230+150*np.sin(2*np.pi*13*t)*np.e
 m,_=sf.read('score.wav');m=m[:N+SR];e=np.ones(len(m));i=int(14.42*SR);j=int(17.0*SR);e[i:j]=np.exp(-np.arange(j-i)/SR*26);buf['mus'][:len(m)]+=m*e[:,None]
 t=tt(1.9)
 for i in range(4):x=tt(.05);put('fx',.02+i*.475,bp(rng.normal(size=len(x)),1800,4200)*np.exp(-x*150)*2,.13)
-V=dict(a=.13,b=4.25,c1=8.98,c2=10.12,d=14.60);import scipy.signal as ss
-vt={}
+V=dict(a=.17,b=4.25,c=8.95,d=14.52);import scipy.signal as ss,json,subprocess,re
+ON=json.load(open('voice/words.json'));VT={};DR={'a':-12.3,'b':-11.7,'c':-11.3,'d':-12.0}  # how loud each line lands in the finished video, LUFS
+def momentary(x):
+    x=np.r_[np.zeros(SR//2),x,np.zeros(SR//2)];sf.write('_v.wav',x,SR);r=subprocess.run(['ffmpeg','-hide_banner','-i','_v.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;return max(float(y) for y in re.findall(r'M:\s*(-?[\d.]+)',r))
+def announcer(x):
+    """rumble out, harsh top eased, then compressed so the quiet syllables carry too"""
+    x=hp(x,95);x=x-.22*hp(x,5200);x/=np.abs(x).max();a1,a2=np.exp(-1/(.002*SR)),np.exp(-1/(.07*SR));e=0.;env=np.empty(len(x))
+    for n,v in enumerate(np.abs(x)):e=(a1 if v>e else a2)*e+(1-(a1 if v>e else a2))*v;env[n]=e
+    g=np.minimum(1,(np.maximum(env,1e-5)/.16)**(1/3.2-1));x=x*g;return x/np.abs(x).max()
+VG=10**(4.30/20)  # the export turns everything down by this much
 for k,ts in V.items():
-    x,sr=sf.read(f'voice/v_{k}.wav');x=ss.resample_poly(x,441,240);x=hp(x,70);x=x/np.abs(x).max()*.92;x=np.tanh(x*1.5)/np.tanh(1.5);put('vo',ts,x,.80);vt[k]=(ts,ts+len(x)/SR)
-print({k:(round(a,2),round(b,2)) for k,(a,b) in vt.items()})
+    x,sr=sf.read(f'voice/v_{k}.wav');x=announcer(ss.resample_poly(x,147,160))
+    for _ in range(3):x=np.tanh(x*10**((DR[k]-momentary(x))/20)*1.0) if _ else x*10**((DR[k]-momentary(x))/20)
+    put('vo',ts,x*VG,1.0);VT[k]=dict(start=ts,on=[round(ts+o,3) for o in ON[k]['on']],end=round(ts+len(x)/SR-.09,3));print(k,VT[k],'M %.1f peak %.2f'%(momentary(x),np.abs(x).max()))
 # small room on the birds and voice; tail survives the hard cut
 ir=rng.normal(size=(int(.5*SR),2))*np.exp(-np.arange(int(.5*SR))/SR*13)[:,None];ir=lp(ir,5200);ir/=np.sqrt((ir**2).sum(0))
 def rev(x,g):return x+g*np.stack([fftconvolve(x[:,c],ir[:,c])[:len(x)] for c in(0,1)],1)
 gt=np.ones(N+4*SR);i=int(14.42*SR);j=int(16.55*SR);gt[i:j]=np.exp(-np.arange(j-i)/SR*60)
 buf['coo']*=gt[:,None];buf['pop']*=gt[:,None]
 for k in('pop','coo','imp'):buf[k]=rev(buf[k],.35)
-en=np.convolve(np.abs(buf['vo']).max(1),np.ones(3000)/3000,'same');dk=np.clip(1-en*3.6,.30,1);dk=np.convolve(dk,np.ones(4000)/4000,'same')[:,None]
+en=np.convolve(np.abs(buf['vo']).max(1),np.ones(3000)/3000,'same');dk=np.clip(1-en*2.6,.26,1);dk=np.convolve(dk,np.ones(4000)/4000,'same')[:,None]
 def nz(x,p):return x*p/np.sqrt((x[np.abs(x).max(1)>.01]**2).mean()+1e-9)
 mus=buf['mus'];g=np.interp(np.arange(len(mus))/SR,[0,1.9,5.9,9.9,13.9,17,17.1,19],[3.1,3.1,2.7,2.2,2.0,2.0,1.35,1.2])[:,None]
 cg=np.interp(np.arange(len(mus))/SR,[0,4.4,9,13.9,16.4,17,17.2],[.55,.5,.30,.27,.55,.55,.42])[:,None]
-mix=mus/np.abs(mus).max()*.85*g*dk+buf['vo']*1.22+(buf['pop']*.46+buf['coo']*cg+buf['fx']*.85)*(.25+.75*dk)+buf['imp']*np.interp(np.arange(len(mus))/SR,[17.0,17.09,17.9,18.3],[.8,.52,.6,.9])[:,None]
-mix=mix[:N];print('peak',np.abs(mix).max());mix=np.tanh(mix*.9);mix[-int(.012*SR):]*=np.linspace(1,0,int(.012*SR))[:,None];sf.write('mix.wav',mix/np.abs(mix).max()*.95,SR)
+mix=mus/np.abs(mus).max()*.85*g*dk+(buf['pop']*.46+buf['coo']*cg+buf['fx']*.85)*(.25+.75*dk)+buf['imp']*np.interp(np.arange(len(mus))/SR,[17.0,17.09,17.9,18.3],[.8,.52,.6,.9])[:,None]
+mix=mix[:N];print('peak',np.abs(mix).max());mix=np.tanh(mix*.9)*.95/.995+buf['vo'][:N];mix[-int(.012*SR):]*=np.linspace(1,0,int(.012*SR))[:,None];sf.write('mix.wav',mix,SR,subtype='FLOAT')
 for a in range(0,18):
     s=mix[int(a*SR):int((a+1)*SR)];print(a,'%.1f'%(20*np.log10(np.sqrt((s**2).mean())+1e-9)),end=' | ')
 print()
-import json;json.dump(vt,open('vt.json','w'))
+import json;json.dump(VT,open('vt.json','w'))
 print('stems dB  (mus vo pop coo fx imp)')
-S=dict(mus=mus/np.abs(mus).max()*.85*g*dk,vo=buf['vo']*1.22,pop=buf['pop']*.46*dk,coo=buf['coo']*cg*dk,fx=buf['fx']*.85*dk,imp=buf['imp']*.6)
+S=dict(mus=mus/np.abs(mus).max()*.85*g*dk,vo=buf['vo'],pop=buf['pop']*.46*dk,coo=buf['coo']*cg*dk,fx=buf['fx']*.85*dk,imp=buf['imp']*.6)
 for a,b in((0,1.9),(1.9,4.2),(4.25,5.9),(6,8.9),(9,11.2),(11.3,13.8),(13.9,14.4),(14.45,14.9),(15.2,15.9),(16.1,16.6),(17.1,17.6),(17.6,18.3)):print((a,b),[round(float(20*np.log10(np.sqrt((S[k][int(a*SR):int(b*SR)]**2).mean())+1e-6)),1) for k in S])

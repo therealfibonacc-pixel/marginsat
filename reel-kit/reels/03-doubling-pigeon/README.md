@@ -6,7 +6,7 @@ This Reel is full 3D, so it has its own setup and build scripts instead of using
 
 ```bash
 cd reel-kit/reels/03-doubling-pigeon
-./setup.sh             # once: ffmpeg, FluidSynth, Blender's Python module, voice model (350 MB)
+./setup.sh             # once: ffmpeg, FluidSynth and Blender's Python module
 ./build.sh preview     # small version in about 4 minutes, for checking changes
 ./build.sh             # full 1080x1920 version: out_full.mp4
 ```
@@ -31,7 +31,7 @@ The research, hooks and lessons are in [NOTES.md](NOTES.md). The kit's own guide
 | `sim.c` | Physics for 8,192 pigeons: the doubling, the pile and the burst. |
 | `rend.c` | The renderer. Soft shadows, motion blur and depth of field without a graphics card. |
 | `drive.py` | The director: camera moves, acting, cracks, glass, and which frames to render. |
-| `voice.py` | Narrator lines (Kokoro, voice `am_onyx`). The finished lines are in `voice/`. |
+| `voice.py` | Narrator lines (Pocket TTS, copying the excited tone of `voice/reference.wav`). The finished lines are in `voice/`, with word timings in `words.json`. |
 | `score.py` | The music, written out note by note, then played by FluidSynth. |
 | `sfx.py` | Pops, coos, cracks, shatter, and the final mix. |
 | `comp.py` | Hook, counter, captions, colour grade, and export. |
@@ -43,7 +43,8 @@ The research, hooks and lessons are in [NOTES.md](NOTES.md). The kit's own guide
 |---|---|---|
 | Hook, captions, counter, colour | `comp.py` | `python3 comp.py v frames out_full.mp4` (about 1 minute) |
 | Sound or music | `sfx.py`, `score.py` | `python3 score.py && python3 sfx.py`, then the `comp.py` line above |
-| Narrator lines | `voice.py`, plus the caption words in `comp.py` | `python3 voice.py`, `python3 sfx.py`, then `comp.py` |
+| Narrator lines | `voice.py`, `voice/words.json`, plus the caption words in `comp.py` | `bash ../../setup.sh --voices` once, then `python3 voice.py`, `python3 sfx.py`, and `comp.py` |
+| How loud he is | `DR` in `sfx.py` | `python3 sfx.py`, then `comp.py` |
 | Camera or acting | `drive.py` (`Dk` distance, `Xk` and `Zk` position, `act()` expressions) | delete the affected files in `frames/`, then `./build.sh` |
 | The physics | `sim.c` | delete `frames/`, then `./build.sh` |
 | The pigeon, room or lighting | `model.py`, `tex.py`, `scene.py` | `python3 tex.py && python3 export.py`, delete `frames/`, then `./build.sh` |
@@ -62,7 +63,7 @@ python3 drive.py s 1 1.5,16.4
 |---|---|
 | 0.0 | Pigeon bounces back off the lens, which continues the last frame |
 | 1.9 | First doubling. One more every second, and the camera snaps back each time |
-| 8.9 | 256 pigeons, 3% full. "Four seconds left." |
+| 8.9 | 256 pigeons, 3% full. "Four seconds left!" |
 | 12.9 | 4,096, half full |
 | 13.9 | 8,192, full. The music cuts dead at 14.4 |
 | 15.0, 16.0, 16.75 | The glass cracks. They all glance at it, blink together, then panic |

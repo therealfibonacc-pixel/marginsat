@@ -37,11 +37,8 @@ def line(fr,words,t,y,size,st=9,gap=.30,hold=None,col=None):
         if t>=s-.03:
             on=(i==len(words)-1 or t<words[i+1][1]-.03);c=(col or YE) if on else WH;u=t-s+.03;paste(fr,text(w,IB,size,c,st),x+ws[i]/2,y,.86+.14*min(1.12,pop(u)))
         x+=ws[i]+sp
-def words(k,parts,wt):
-    a,b=vt[k];tot=sum(wt);t=a;o=[]
-    for p,w in zip(parts,wt):o.append((p,t));t+=(b-a-.06)*w/tot
-    return o
-vA=words('a',['THIS','PIGEON','DOUBLES','EVERY','SECOND'],[.8,1.6,1.7,1.1,1.6]);vB=words('b',['the','room','holds','eight','thousand.'],[.5,1,1.3,1,2]);vC=words('c1',['three','percent','full.'],[1,1.7,1.2]);vC2=words('c2',['four','seconds','left.'],[1,1.8,1.2]);vD=words('d',['one','second','ago,','it','was','half','empty.'],[1,1.7,1.5,.5,.8,1.4,1.9])
+def sp(k,ws,a=0):return list(zip(ws,vt[k]['on'][a:]))   # each word lights up when he says it
+vA=sp('a',['THIS','PIGEON','DOUBLES','EVERY','SECOND']);vB=sp('b',['the','room','holds','eight','thousand!']);vC=sp('c',['three','percent','full!']);vC2=sp('c',['four','seconds','left!'],3);vD=sp('d',['one','second','ago,','it','was','half','empty!'])
 ce=[1];
 def hud(fr,f):
     t=f/30
@@ -68,10 +65,10 @@ def hud(fr,f):
             o=ov*(1-A)+np.array([16,17,24])*A;o=o*(1-B)+np.array([226,38,52])*B;fr[y-27:y+27,x0-6:x0+w+6]=o.clip(0,255).astype('u1')
             paste(fr,text(lab,IB,36,WH,0),W/2,y+1)
     if t<TB:
-        if vt['b'][0]-.05<t<vt['b'][1]+.35:line(fr,vB,t,1404,68)
-        if vt['c1'][0]-.05<t<vt['c1'][1]+.02:line(fr,vC,t,1404,84)
-        if vt['c2'][0]-.05<t<vt['c2'][1]+.45:line(fr,vC2,t,1404,84,col=RD)
-        if vt['d'][0]-.05<t<vt['d'][1]+.28:
+        if vt['b']['start']-.05<t<vt['b']['end']+.35:line(fr,vB,t,1404,68)
+        if vt['c']['start']-.05<t<vC2[0][1]-.06:line(fr,vC,t,1404,84)
+        if vC2[0][1]-.05<t<vt['c']['end']+.45:line(fr,vC2,t,1404,84,col=RD)
+        if vt['d']['start']-.05<t<vt['d']['end']+.28:
             if t<vD[3][1]-.03:line(fr,vD[:3],t,690,88)
             else:line(fr,vD[3:],t,690,88,col=RD)
 yy,xx=np.mgrid[0:H,0:W].astype('f4');vg=1-.20*np.clip(((xx/W-.5)**2*1.5+(yy/H-.5)**2*1.1)*2.2,0,1)**1.4;vg=vg[...,None]
@@ -82,7 +79,7 @@ def frame(f,src='fin'):
     x=np.arange(256)/255.;lut=((x-k*np.sin(2*np.pi*x)/(2*np.pi))*255).clip(0,255).astype('u1');fr=cv2.LUT(np.ascontiguousarray(fr),lut)
     l=cv2.cvtColor(fr,cv2.COLOR_RGB2GRAY);fr=cv2.addWeighted(fr,sa,cv2.merge([l,l,l]),1-sa,0)
     fr=np.clip(fr*vg+.5,0,255).astype('u1').copy();hud(fr,f);return fr
-r_=subprocess.run('ffmpeg -i mix.wav -af ebur128 -f null -',shell=True,capture_output=True,text=True).stderr;I_=float(r_.split('I:')[-1].split('LUFS')[0]);AF=f'volume={-13.6-I_:.2f}dB,aresample=176400,alimiter=limit=0.74:attack=1:release=60:level=disabled,aresample=44100'
+AF='volume=-4.30dB,aresample=176400,alimiter=limit=0.76:attack=1:release=60:level=disabled,aresample=44100'
 if __name__=='__main__':
     print(AF)
     if sys.argv[1]=='s':

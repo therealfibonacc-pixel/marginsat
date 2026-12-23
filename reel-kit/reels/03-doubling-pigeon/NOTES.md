@@ -48,6 +48,10 @@ Instagram has said that sends per reach matters most for reaching people who don
 - **Preview first.** A one-third-size pass of the whole Reel takes a few minutes and shows every timing problem.
 - Blender's own renderer took 25 to 50 seconds a frame at half size on 2 cores. `rend.c` takes roughly 3 to 15 at full size.
 
+## The narrator
+
+Version 1 used a low, bored voice (95 Hz, little pitch movement). It read as flat and quiet, so version 2 is an excited one at about 255 Hz with roughly twice the movement. What worked was exaggerating a reference clip first (higher, wider pitch swings, brighter) and letting Pocket TTS copy its tone. Turning up a flat read only makes it a loud flat read. The voice is mixed on top of the finished music instead of into it, so it can go up without squashing everything else.
+
 ## The maths
 
 8,192 is 2 to the 13th. The room is 30 x 40 x 48 pigeon-radii, which is what 8,192 loosely packed spheres fill. 256 of 8,192 is 3.1%, so "three percent full" is exact, and the room really does go from half full to full in the last second.

@@ -25,7 +25,8 @@ The two reference clips named `loona` and `bria` come with the Pocket TTS downlo
 | Piece | Used for | License |
 |---|---|---|
 | Anton, Inter, Gochi Hand | hook and counter, captions, chalkboard | SIL Open Font License 1.1, in that Reel's `fonts/` |
-| Kokoro v1.0 | narrator (downloaded by its `setup.sh`) | Apache 2.0 |
+| Pocket TTS by Kyutai | narrator | CC BY 4.0 for the model. Credit: Kyutai |
+| Kokoro v1.0 | the narrator's reference clip | Apache 2.0 |
 | FluidR3 GM soundfont | orchestra (installed by its `setup.sh`) | MIT |
 | Grieg, "In the Hall of the Mountain King" (1875) | the tune | public domain, arrangement written for the Reel |
 
