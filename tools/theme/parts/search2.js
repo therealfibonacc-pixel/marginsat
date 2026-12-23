@@ -50,7 +50,7 @@ const shut6 = inp => { const l = document.getElementById(inp.id + "-l"); if(l) l
 function paint6(inp){
   const l = document.getElementById(inp.id + "-l"), q = inp.value.trim(), F = q ? look6(q) : null, r = q ? F.r : START6().map(l => idx6().find(o => o.l === l)).filter(Boolean); inp._r = r; inp._i = -1; inp.removeAttribute("aria-activedescendant");
   l.hidden = false; inp.setAttribute("aria-expanded", "true");
-  l.innerHTML = r.length ? (q ? F.fix ? '<li class="lh" role="presentation">Showing results for <b>' + esc(F.fix) + "</b></li>" : "" : '<li class="lh" role="presentation">Good places to start</li>') + r.map((o, i) => '<li role="option" id="' + inp.id + "-" + i + '" aria-selected="false" data-lki="' + i + '"><b>' + hi6(o.l, q) + "</b><span>" + esc(o.k) + "</span></li>").join("") : q ? '<li class="none">Nothing matches that. Try a topic, like “commas” or “circles”.</li>' : "";
+  l.innerHTML = r.length ? (q ? F.fix ? '<li class="lh" role="presentation">Showing results for <b>' + esc(F.fix) + "</b></li>" : "" : "") + r.map((o, i) => '<li role="option" id="' + inp.id + "-" + i + '" aria-selected="false" data-lki="' + i + '"><b>' + hi6(o.l, q) + "</b><span>" + esc(o.k) + "</span></li>").join("") : q ? '<li class="none">Nothing matches that. Try a topic, like “commas” or “circles”.</li>' : "";
 }
 function open6(o, inp){
   if(inp.id !== "x6"){ inp.value = ""; inp.blur(); shut6(inp); }

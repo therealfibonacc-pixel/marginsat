@@ -1,5 +1,6 @@
 /*@include 10/theme.css*/
 /*@include parts/cheer.css*/
+/*@include parts/check.css*/
 .shell .band.tall .hero.s6{padding-top:40px;padding-bottom:38px}
 .ll{max-height:min(560px,70vh);overflow-y:auto}.ll li b{line-height:1.25}.ll .lh b{margin-left:4px;color:var(--ink)}
 .shell .bar .lk .ll{min-width:min(520px,90vw)}
@@ -30,3 +31,17 @@
 .dm a:hover,.dm a:focus-visible{background:#f0f0f0}.dm a[aria-current]{font-weight:700}
 .ge{margin-left:8px;font-size:15px;color:var(--accent);text-underline-offset:3px}
 .bp img{max-width:100%;height:auto;border-radius:8px}.be label{display:block;margin:14px 0 6px;font-weight:650}.be textarea{width:100%}
+
+.rs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;font-size:var(--t1)}.rs span{margin-right:8px;font-weight:600}
+.shell .tt{flex-wrap:wrap;gap:4px 8px}
+/* search matches the header menus: thin lines, plain list, light grey highlight */
+.shell .lk .ll{padding:6px 0;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.shell .lk .ll li{min-height:0;padding:9px 16px;border-radius:0;color:#222;font-size:16px;line-height:1.3}.shell .lk .ll li b{font-weight:500}.shell .lk .ll li span{font-size:15px;color:#666}
+.shell .lk .ll li:hover,.shell .lk .ll li[aria-selected=true]{background:#f0f0f0;color:#222}.shell .lk .ll li:hover span,.shell .lk .ll li[aria-selected=true] span{color:#595959}
+.shell .lk .ll .lh,.shell .lk .ll .lh:hover,.shell .lk .ll .none:hover{background:none;color:#595959;font-size:15px;font-weight:500}.shell .lk .ll .lh b{font-weight:700}
+.shell .lk .ll mark{background:none;color:inherit;font-weight:700}
+.shell .bar .lk{width:220px}.shell .bar .lk .ll{top:calc(100% + 1px);min-width:min(400px,90vw)}
+.shell .bar .lk .lr{border:1px solid #8a7f82;border-radius:4px;background:#fff}.shell .bar .lk .lr:focus-within{outline:none;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.shell .bar .lk input{min-height:42px;padding:0 0 0 14px;border:0;border-radius:4px;background:none;font-size:16px;font-weight:500}
+.shell .bar .lk button{min-width:44px;justify-content:center;padding:0 10px;border:0;border-radius:4px;background:none;color:#1d1215}.shell .bar .lk button:hover{background:#f0f0f0}.shell .bar .lk svg{width:20px;height:20px}
+@media (max-width:760px){.shell .bar .lk{width:100%}.shell .bar .lk .ll{right:0;min-width:0}}

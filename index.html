@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap">
 <style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=99c584dd49">
+<link rel="stylesheet" href="assets/app.css?v=60d7d7bb2b">
 <link rel="stylesheet" href="assets/katex.css?v=2fea38b1e4">
 </head>
 <body>
@@ -3310,7 +3310,7 @@ homeView = function(){
   if(T.route){ const v = T.route(S.route); if(v) return v; }
   const f = focusCard(), rc = redoCard(), mid = f && rc ? '<div class="duo">' + f + rc + "</div>" : f || rc;
   const ck = Checklist.compute().all, ckc = ck.done + ck.started ? checklistCard() : "";
-  return [isFresh() ? T.hero() : T.back && !S.session ? T.back() : homeHero(), T.home({fresh:isFresh(), mid:ckc + (mid || "") + donateCard()})];
+  return [isFresh() ? T.hero() : T.back && (T.backBusy || !S.session) ? T.back() : homeHero(), T.home({fresh:isFresh(), mid:ckc + (mid || "") + donateCard()})];
 };
 scoreRails = () => "";
 document.addEventListener("click", e => {
@@ -3518,7 +3518,7 @@ const shut6 = inp => { const l = document.getElementById(inp.id + "-l"); if(l) l
 function paint6(inp){
   const l = document.getElementById(inp.id + "-l"), q = inp.value.trim(), F = q ? look6(q) : null, r = q ? F.r : START6().map(l => idx6().find(o => o.l === l)).filter(Boolean); inp._r = r; inp._i = -1; inp.removeAttribute("aria-activedescendant");
   l.hidden = false; inp.setAttribute("aria-expanded", "true");
-  l.innerHTML = r.length ? (q ? F.fix ? '<li class="lh" role="presentation">Showing results for <b>' + esc(F.fix) + "</b></li>" : "" : '<li class="lh" role="presentation">Good places to start</li>') + r.map((o, i) => '<li role="option" id="' + inp.id + "-" + i + '" aria-selected="false" data-lki="' + i + '"><b>' + hi6(o.l, q) + "</b><span>" + esc(o.k) + "</span></li>").join("") : q ? '<li class="none">Nothing matches that. Try a topic, like “commas” or “circles”.</li>' : "";
+  l.innerHTML = r.length ? (q ? F.fix ? '<li class="lh" role="presentation">Showing results for <b>' + esc(F.fix) + "</b></li>" : "" : "") + r.map((o, i) => '<li role="option" id="' + inp.id + "-" + i + '" aria-selected="false" data-lki="' + i + '"><b>' + hi6(o.l, q) + "</b><span>" + esc(o.k) + "</span></li>").join("") : q ? '<li class="none">Nothing matches that. Try a topic, like “commas” or “circles”.</li>' : "";
 }
 function open6(o, inp){
   if(inp.id !== "x6"){ inp.value = ""; inp.blur(); shut6(inp); }
@@ -3549,7 +3549,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-open
 const still7 = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TICK = '<svg class="tick7" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="1"/><path d="M19 33.500l9 9 18-20" pathLength="1"/></svg>';
 /* called by the test screen while the next module loads, and on the break */
-moduleDone = d => '<div class="md7">' + TICK + "<h2>" + d.name + " done</h2><p>" + (d.ans === d.n ? "All " + d.n + " answered" : d.ans + " of " + d.n + " answered") + (d.left > 59 ? ", with " + Math.floor(d.left / 60) + " min to spare" : "") + '.</p><div class="mt7" aria-hidden="true">' + d.steps.map(x => '<i class="' + x + '"></i>').join("") + "</div></div>";
+moduleDone = d => '<div class="md7">' + TICK + "<h2>" + d.name + " done</h2><p>" + (d.ans === d.n ? "All " + d.n + " answered" : d.ans + " of " + d.n + " answered") + (d.left > 59 ? ", " + Math.floor(d.left / 60) + " min left" : "") + '</p><div class="mt7" aria-hidden="true">' + d.steps.map(x => '<i class="' + x + '"></i>').join("") + "</div></div>";
 let CH = null;
 function closeCheer(run){ if(!CH) return; const c = CH; CH = null; c.el.remove(); document.removeEventListener("keydown", c.key, true); if(run && c.after) c.after(); else if(c.back && c.back.isConnected) c.back.focus(); }
 function cheer(o){
@@ -3570,18 +3570,56 @@ testDone = id => { const a = S.attempts[id]; if(!a || !a.done) return; const mod
   const e = estimate(a), sc = sectionScores(a), right = mods.reduce((n, k) => n + a.results[k].score, 0), tot = mods.reduce((n, k) => n + a.results[k].total, 0);
   setTimeout(() => { const tt = document.getElementById("toast"); if(tt) tt.remove();
     if(e){ const old = fullDone().filter(x => x.id !== id).map(x => estimate(x).total), prev = old[old.length - 1], best = old.length && e.total > Math.max(...old);
-      cheer({big:true, title:"Test " + a.test + ", finished", score:e.total, line:best ? "Your best score yet, up " + (e.total - Math.max(...old)) + "." : prev && e.total > prev ? "Up " + (e.total - prev) + " since last time." : "98 questions, all behind you. Now you know what to work on.", parts:[["Reading and Writing", e.rw, (e.rw - 200) / 600], ["Math", e.math, (e.math - 200) / 600]], go:"See what you missed"}); }
-    else if(sc && (sc.rw || sc.math)){ const rw = sc.rw != null, v = rw ? sc.rw : sc.math; cheer({title:(rw ? "Reading and Writing" : "Math") + ", finished", line:"The whole section, start to end.", parts:[["Section score", v, (v - 200) / 600]], go:"See what you missed"}); }
-    else { const k = mods[0], r = a.results[k], ds = Object.values(r.correct); cheer({quiet:right < tot * .6, title:right === tot ? "Every single one" : isTailored(a.test) || isDrill(a.test) ? "Set finished" : "Module finished", line:right + " of " + tot + " right.", dots:ds, go:right === tot ? "Back to the report" : "See what you missed"}); }
+      cheer({big:true, title:"Test " + a.test + "", score:e.total, line:best ? "Best yet, up " + (e.total - Math.max(...old)) : prev && e.total > prev ? "Up " + (e.total - prev) : "", parts:[["Reading and Writing", e.rw, (e.rw - 200) / 600], ["Math", e.math, (e.math - 200) / 600]], go:"See what you missed"}); }
+    else if(sc && (sc.rw || sc.math)){ const rw = sc.rw != null, v = rw ? sc.rw : sc.math; cheer({title:(rw ? "Reading and Writing" : "Math"), line:"", parts:[["Section score", v, (v - 200) / 600]], go:"See what you missed"}); }
+    else { const k = mods[0], r = a.results[k], ds = Object.values(r.correct); cheer({quiet:right < tot * .6, title:right === tot ? "Every single one" : isTailored(a.test) || isDrill(a.test) ? "Set finished" : "Module finished", line:right + " of " + tot + " right", dots:ds, go:right === tot ? "Back to the report" : "See what you missed"}); }
   }, 350); };
 /* an untimed set from the bank */
 bankSetDone = function(){ const L = S.bq.list; if(!L) return; const done = L.ids.filter(i => L.done[i]), right = done.filter(i => L.right[i]).length, left = L.ids.length - done.length; S.bq.list = null; store.del("cb:bqlist"); Tailor.dirty(); nav("bank");
-  if(done.length) setTimeout(() => cheer({quiet:right < done.length * .6, title:right === done.length && !left ? "Every single one" : "Set finished", line:right + " of " + done.length + " right" + (left ? ", " + left + " skipped" : "") + ".", dots:done.map(i => !!L.right[i]), go:"Pick what’s next"}), 200); };
+  if(done.length) setTimeout(() => cheer({quiet:right < done.length * .6, title:right === done.length && !left ? "Every single one" : "Set finished", line:right + " of " + done.length + " right" + (left ? ", " + left + " skipped" : ""), dots:done.map(i => !!L.right[i]), go:"Pick what’s next"}), 200); };
 /* four in a row clears a concept level */
 const rec7 = Concept.record; Concept.record = function(id, ok, lv){ const was = Concept.stats(id).cleared.slice(); const r = rec7.apply(Concept, arguments), now = Concept.stats(id).cleared;
-  if(ok && !was[lv - 1] && now[lv - 1]) setTimeout(() => cheer({big:lv === 3, title:lv === 3 ? "Mastered" : CLEVEL[lv] + " cleared", line:lv === 3 ? "All three levels of " + esc(CBYID[id].name) + "." : "Four in a row in " + esc(CBYID[id].name) + (lv === 2 ? ". It’s checked off your list." : "."), parts:[["Levels cleared", now.filter(Boolean).length + " of 3", now.filter(Boolean).length / 3]], go:lv < 3 ? "Go to " + CLEVEL[lv + 1] : "Pick another concept", alt:lv < 3 ? "Stay here" : "", after:() => { if(lv === 3){ location.hash = "concepts"; return; } Concept.setLevel(id, lv + 1); Object.assign(S.cq, {lv:lv + 1, idx:null, picked:null, checked:false, typed:""}); if(S.route.name === "concept") repaintCQ(); }}), 650); return r; };
+  if(ok && !was[lv - 1] && now[lv - 1]) setTimeout(() => cheer({big:lv === 3, title:lv === 3 ? "Mastered" : CLEVEL[lv] + " cleared", line:lv === 3 ? esc(CBYID[id].name) : esc(CBYID[id].name), parts:[["Levels cleared", now.filter(Boolean).length + " of 3", now.filter(Boolean).length / 3]], go:lv < 3 ? "Go to " + CLEVEL[lv + 1] : "Pick another concept", alt:lv < 3 ? "Stay here" : "", after:() => { if(lv === 3){ location.hash = "concepts"; return; } Concept.setLevel(id, lv + 1); Object.assign(S.cq, {lv:lv + 1, idx:null, picked:null, checked:false, typed:""}); if(S.route.name === "concept") repaintCQ(); }}), 650); return r; };
 /* a skill checked off */
 Checklist.announce = before => { const C = Checklist.compute(), fresh = C.skills.concat(C.concepts).filter(x => x.state === "done" && !before.has(x.key)); const list = fresh.filter(x => x.kind !== "concept"); if(!list.length || CH) return; const x = list[0], el = document.createElement("div"); el.className = "shell ck7"; el.setAttribute("role", "status"); el.innerHTML = TICK + "<div><b>" + esc(x.kind === "concept" ? x.c.name : shortSkill(x.s)) + (list.length > 1 ? " and " + (list.length - 1) + " more" : "") + ', checked off</b><span class="cb"><i style="--f:' + C.all.done / C.all.n + '"></i></span><span>' + C.all.done + " of " + C.all.n + " on your checklist</span></div>"; document.body.appendChild(el); setTimeout(() => el.remove(), 5200); };
+
+/* ================= the checklist bar =================
+   One block for every item, so checking something off fills a block. Started items fill partway as answers come in right.
+   Blocks earned since the last look land in gold, then turn green. */
+const QUART = {1:"A quarter done", 2:"Halfway", 3:"Three quarters done", 4:"All done"};
+let ckSeen = store.get("m:ckseen"), ckShown = {}, ckTimer = 0;
+const ckNew = k => !!ckSeen && !ckSeen.includes(k);
+const ckPart = x => { if(x.kind !== "concept") return Math.min(.85, Math.max(.14, x.r5 / 5)); const s = Concept.stats(x.c.id); return Math.min(.85, Math.max(.14, (x.cleared[0] ? .25 : 0) + (s.run[2] || 0) * .15)); };
+const ckItems = (label, o) => { const C = Checklist.compute(), all = C.skills.concat(C.concepts), k = o === C.all ? all : o === C.cn ? C.concepts : o === C.rw ? C.skills.filter(x => x.sec === "rw") : o === C.math ? C.skills.filter(x => x.sec === "math") : all.filter(x => x.sec === "math");
+  const w = x => x.state === "done" ? (ckNew(x.key) ? 1 : 0) : x.state === "started" ? 2 : 3; return k.map(x => ({x, w:w(x), p:x.state === "started" ? ckPart(x) : 0})).sort((a, b) => a.w - b.w || b.p - a.p); };
+const ckBlocks = (list, per) => { const out = []; for(let i = 0; i < list.length; i += per) out.push(list.slice(i, i + per)); let n = 0, k = 0;
+  return out.map(g => '<span class="sq' + (g.every(y => y.w < 2) ? " all" : "") + '">' + g.map(({x, w, p}) => { const i = n++; return '<i class="' + ["d", "d nw", "s", "n"][w] + '" style="--i:' + i + (w === 1 ? ";--k:" + k++ : "") + ";--h:" + Math.round(i / list.length * 100) + "%" + (p ? ";--p:" + Math.round(p * 100) + "%" : "") + '" title="' + esc(ckName(x)) + '"></i>'; }).join("") + "</span>").join(""); };
+ckBar = function(o, big, label){
+  const l = ckItems(label, o), sig = l.map(y => y.w + ":" + y.p.toFixed(2)).join(), go = ckShown[label] !== sig; ckShown[label] = sig;
+  return '<span class="ck-bar sg' + (big ? " big" : "") + (go ? " go" : "") + (l.length > 30 && big ? " q4" : "") + '" role="img" aria-label="' + esc((label ? label + ": " : "") + o.done + " of " + o.n + " checked off, " + o.started + " started") + '">' + ckBlocks(l, l.length > 30 && big ? Math.ceil(l.length / 4) : l.length) + "</span>";
+};
+{ const a = ckSkillRow, b = ckConceptRow, mark = (h, it) => it.state === "done" && ckNew(it.key) ? h.replace('class="ck-row', 'class="nw ck-row') : h; ckSkillRow = it => mark(a(it), it); ckConceptRow = it => mark(b(it), it); }
+/* bars and rows play when they scroll into view, then what was new counts as seen */
+const ckIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return; ckIO.unobserve(e.target); ckPlay(e.target); }), {threshold:.4}) : null;
+const ckPlay = el => { el.classList.add("in"); if(!el.matches(".q4")) return;
+  const box = el.closest("section") && el.closest("section").querySelector(".ck-big b"), fresh = el.querySelectorAll("i.nw").length;
+  if(box && fresh && !still7()){ const to = +box.textContent; let k = to - fresh; box.textContent = k; const step = () => { if(!box.isConnected) return; box.textContent = ++k; box.classList.remove("bp"); void box.offsetWidth; box.classList.add("bp"); if(k < to) setTimeout(step, Math.min(160, 1600 / fresh)); }; setTimeout(step, 950); }
+  clearTimeout(ckTimer); ckTimer = setTimeout(() => { ckSeen = [...Checklist.doneKeys()]; store.set("m:ckseen", ckSeen); }, 3600); };
+new MutationObserver(() => { document.querySelectorAll("#app .ck-bar.go:not(.ob),#app .ck-row.nw:not(.ob)").forEach(el => { el.classList.add("ob"); ckIO ? ckIO.observe(el) : ckPlay(el); }); }).observe(document.getElementById("app"), {childList:true, subtree:true});
+if(!ckSeen) setTimeout(() => { if(!ckSeen){ ckSeen = [...Checklist.doneKeys()]; store.set("m:ckseen", ckSeen); } }, 0);
+/* something checked off after an answer. A quarter, half, three quarters and the end get the full celebration. */
+Checklist.announce = before => {
+  const C = Checklist.compute(), fresh = C.skills.concat(C.concepts).filter(x => x.state === "done" && !before.has(x.key)); if(!fresh.length) return;
+  const q = Math.floor(C.all.done / C.all.n * 4), hit = q > Math.floor(before.size / C.all.n * 4) ? q : 0, list = fresh.filter(x => x.kind !== "concept");
+  if(hit){ const show = () => CH ? setTimeout(show, 400) : cheer({big:true, title:QUART[hit], line:C.all.done + " of " + C.all.n + " skills", parts:[["Checklist", Math.round(C.all.done / C.all.n * 100) + "%", C.all.done / C.all.n]], go:"Keep going", alt:"See the checklist", onalt:() => { location.hash = "checklist"; }}); setTimeout(show, list.length ? 700 : 1300); return; }
+  if(!list.length || CH) return;
+  const keep = ckSeen; ckSeen = [...before]; const bar = ckBlocks(ckItems("", C.all), 14); ckSeen = keep;
+  const el = document.createElement("div"); el.className = "shell ck7"; el.setAttribute("role", "status");
+  el.innerHTML = TICK + "<div><b>" + esc(ckName(list[0])) + (list.length > 1 ? " and " + (list.length - 1) + " more" : "") + '</b><span class="ck-bar sg go in" aria-hidden="true">' + bar + "</span><span>" + C.all.done + " of " + C.all.n + "</span></div>";
+  document.body.appendChild(el); setTimeout(() => el.remove(), 5200);
+};
+/* shorter card on the home page: the bar speaks for itself */
+{ const card = checklistCard; checklistCard = () => card().replace(/<p class="fine">.*?<\/p>/, ""); }
 
 /* header menus: open on hover, or on click and tap; Escape closes */
 (function(){
@@ -3611,11 +3649,14 @@ document.addEventListener("click", e => {
 { const mine = store.get("m:schools"), use = l => { const k = okSchools(l); if(k.length){ SCHOOLS = k; paintGB(); } }; if(mine) use(mine); else fetch("assets/schools.json").then(r => r.ok ? r.json() : null).then(l => l && use(l)).catch(() => {}); }
 const proof6 = () => '<section class="sheet scores"><header class="sh"><h2>Student scores</h2><a class="more" href="#reviews-share">Share yours</a></header><ul class="p6">' + SCORES.map(s => { const n = s.t.match(/^\d+/)[0]; return '<li><img src="assets/scores/' + s.f + '.webp" width="300" height="' + s.h + '" decoding="async" alt="Score report from a Margin student: ' + s.t + '"><b aria-hidden="true">' + n + (/^790 Math/.test(s.t) ? " Math" : "") + "</b></li>"; }).join("") + "</ul></section>";
 const sugs = () => '<div class="sug">' + SUG6.map(s => '<button type="button" data-sug="' + s.toLowerCase() + '">' + s + "</button>").join("") + "</div>";
-const T = {nav:"menus", footBlog:true,
+const T = {nav:"menus", backBusy:true, footBlog:true,
   navHTML(){ return '<nav class="gn" aria-label="Main">' + GROUPS.map(([id, l, xs]) => '<div class="g g-' + id + " dd" + (groupOf(S.route.name) === id ? " on" : "") + '"><button type="button" aria-expanded="false" aria-controls="dd-' + id + '">' + l + '</button><div class="dm" id="dd-' + id + '">' + xs.map(x => go7(x)).join("") + "</div></div>").join("") + "</nav>"; }, acct:acctBtn, route:acctRoute,
   barExtra(){ return S.route.name === "home" ? "" : box6("lk-bar", false); },
   hero(){ return '<div class="hero wrap s6"><h1 class="title">What do you want to practice?</h1><p class="lead">Free SAT practice, harder than the real test. Search ' + QN.toLocaleString("en-US") + " questions in your own words.</p>" + box6("lk-home", true) + sugs() + '<p class="full">Not sure? <button class="linkbtn" data-act="start" data-test="1" data-kind="full">Take a full test</button> and Margin finds your weak spots.</p></div>' + schoolBand(); },
-  back(){ const m = fullDone(), e = m.length ? estimate(m[m.length - 1]).total : null, n = nextUp(); return '<div class="hero wrap s6"><h1 class="title">' + greeting() + '</h1><p class="lead">' + (e ? "Your latest score is " + e + ". " : "") + "What do you want to practice?</p>" + box6("lk-home", true) + sugs() + (n.kind === "fresh" ? '<p class="full">Or <button class="linkbtn" data-act="start" data-test="' + n.t + '" data-kind="full">start Test ' + n.t + "</button>.</p>" : "") + "</div>"; },
+  back(){ const m = fullDone(), e = m.length ? estimate(m[m.length - 1]).total : null, n = nextUp(), s = S.session;
+    const busy = s && !(S.confirm === "discard") ? '<div class="rs"><span>' + (isTailored(s.test) ? "Your tailored set" : isDrill(s.test) ? "Your redo drill" : "Practice Test " + esc(s.test)) + ' is in progress.</span><button class="btn primary" data-act="resume">Resume</button><button class="btn dark" data-act="discard">Discard</button></div>'
+      : s ? '<div class="rs"><span class="ask">Discard this attempt?</span><button class="btn dark" data-act="cancel">Keep it</button><button class="btn primary" data-act="discard-yes">Discard</button></div>' : "";
+    return '<div class="hero wrap s6"><h1 class="title">' + greeting() + '</h1><p class="lead">' + (e ? "Your latest score is " + e + ". " : "") + "What do you want to practice?</p>" + box6("lk-home", true) + sugs() + (busy || (n.kind === "fresh" ? '<p class="full">Or <button class="linkbtn" data-act="start" data-test="' + n.t + '" data-kind="full">start Test ' + n.t + "</button>.</p>" : "")) + "</div>" + schoolBand(); },
   home({fresh, mid}){ return (fresh ? proof6() : mid) + testsSheet() + skillsSheet() + theorySheet() + (fresh ? "" : proof6()) + blogSheet() + reviewsSheet() + faqSheet() + whoSheet(); }
 };
 }

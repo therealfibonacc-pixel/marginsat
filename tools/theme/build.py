@@ -147,6 +147,8 @@ def build(n,pw,live=False):
         rd=lambda f:open(TT+'/13/'+f).read()
         page('schools-editor','Schools banner editor','Schools banner','Set a color or an image for each school. Changes show in this browser only until you update the file.',rd('editor.html'))
         open(out+'/assets/posts.json','w').write('[]\n')
+        for f in ('schools.json','posts.json'):  # his own edits on GitHub win
+            if os.path.exists('/home/claude/marginsat/assets/'+f): shutil.copy('/home/claude/marginsat/assets/'+f,out+'/assets/'+f)
         page('blog','Margin blog','Blog','Posts from Margin.','<section class="sheet" id="bl"></section><script>'+rd('post.js')+rd('blog.js')+'</script>',True)
         page('blog-editor','Blog editor','Write a post','Write, add or delete posts. Changes show in this browser only until you update the file.',rd('blogedit.html').replace('/*POSTJS*/',rd('post.js')))
         pp=out+'/paper/index.html'; t=open(pp).read(); k=t.index('</style>',t.index('--desk:#efefef'))

@@ -38,7 +38,7 @@ homeView = function(){
   if(T.route){ const v = T.route(S.route); if(v) return v; }
   const f = focusCard(), rc = redoCard(), mid = f && rc ? '<div class="duo">' + f + rc + "</div>" : f || rc;
   const ck = Checklist.compute().all, ckc = ck.done + ck.started ? checklistCard() : "";
-  return [isFresh() ? T.hero() : T.back && !S.session ? T.back() : homeHero(), T.home({fresh:isFresh(), mid:ckc + (mid || "") + donateCard()})];
+  return [isFresh() ? T.hero() : T.back && (T.backBusy || !S.session) ? T.back() : homeHero(), T.home({fresh:isFresh(), mid:ckc + (mid || "") + donateCard()})];
 };
 scoreRails = () => "";
 document.addEventListener("click", e => {
