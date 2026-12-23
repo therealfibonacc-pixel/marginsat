@@ -21,6 +21,12 @@ def inc(s):
         m=re.search(r'/\*@include ([\w/.]+)\*/',s)
         if not m: return s
         s=s[:m.start()]+open(TT+'/'+m[1]).read()+s[m.end():]
+def recount(t):
+    """the bank's size and difficulty, wherever a page mentions them"""
+    N=format(len(json.load(open(R+'/bank/bank.json'))),',')
+    t=re.sub(r'628 harder questions',N+' more questions',t); t=re.sub(r'628 hard questions',N+' questions',t); t=re.sub(r'\b628\b',N,t); t=re.sub(r'(>|of |holds )'+N.replace(',','')+r'\b',r'\g<1>'+N,t)
+    t=t.replace('So the bank’s Math questions are written so that','So the bank’s harder Math questions are written so that').replace('questions written to be harder than the five tests:','questions, most of them harder than the five tests:').replace('questions written to be harder than the tests:','questions, most of them harder than the tests:').replace('original questions written to be harder than the test, with','original questions, most of them harder than the test, with').replace('original SAT questions written to be harder than the real test,','original SAT questions, most harder than the real test,').replace('questions are written to be harder','questions are mostly written to be harder')
+    return t
 def posts():
     P=[]
     for f in sorted(os.listdir(TT+'/posts')):
@@ -97,8 +103,11 @@ def build(n,pw,live=False):
                 V.append({'u':H.unescape(m[1]),'t':H.unescape(re.sub('<[^>]+>','',m[2])),'s':st,'b':H.unescape(re.search(r'res-by">(.*?)<',m[3])[1]),'d':H.unescape(re.sub('<[^>]+>','',(re.search(r'<p>(.*?)</p>',m[3],re.S) or ['',''])[1])),**({'star':1} if 'res-star' in m[3] else {})})
         print(len(V),'videos indexed')
     layer='let moduleDone, testDone, groupOf;\n{\n'+open(TT+'/common.js').read().replace('const groupOf =','groupOf =')+inc(open(f'{TT}/{n}/home.js').read()).replace('/*POSTS*/[]',json.dumps([{k:p[k] for k in('title','slug','sum')} for p in posts()],ensure_ascii=False)).replace('/*VIDEOS*/[]',json.dumps(V,ensure_ascii=False) if n=='13' else '[]')+'}\n'
+    if os.environ.get('REPORT'): layer=layer.replace('/*RPT*/false','true')
     if n=='13': layer=layer.replace('const BLOG = true','const BLOG = false').replace(json.dumps([{k:p[k] for k in('title','slug','sum')} for p in posts()],ensure_ascii=False),'[]')
     x=rep(x,'\nS.route = parseHash();\nif(document.querySelector("#app [data-pre]"))','\n'+layer+'\nS.route = parseHash();\nif(document.querySelector("#app [data-pre]"))')
+    x=re.sub(r'BANKMETA\.index\.length \+ (?=["\'])','BANKMETA.index.length.toLocaleString("en-US") + ',x).replace(' + " hard questions, by skill',' + " questions, by skill')
+    x=recount(x)
     open(out+'/index.html','w').write(x)
     srv,port=serve(out); b=pw.chromium.launch(executable_path='/usr/bin/google-chrome'); c=b.new_context(viewport={'width':1366,'height':900}); pg=c.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.route(re.compile(r'https://.*'),lambda r:r.abort())
@@ -115,7 +124,7 @@ def build(n,pw,live=False):
         h=re.sub(r'href="#(main)"',r'href="@\1"',h); h=h.replace('href="#home"','href="/"'); h=re.sub(r'href="#','href="/#',h); h=h.replace('href="@','href="#'); h=h.replace('href="paper/','href="/paper/').replace('href="the-art','href="/the-art')
         h=re.sub(r'<button class="me".*?</button>','',h,flags=re.S); h=re.sub(r'<button class="linkbtn" data-act="tour">.*?</button>','',h)
         return h.replace(' aria-current="page"','')
-    top=absol(top).replace(' on"','"'); sf=absol(sf)
+    top=recount(absol(top).replace(' on"','"')); sf=recount(absol(sf))
     for d,_,fs in os.walk(out):
         for f in fs:
             p=os.path.join(d,f)
@@ -131,7 +140,7 @@ def build(n,pw,live=False):
             t=re.sub(r'app\.css\?v=\w+','app.css?v='+v,t); t=re.sub(r'site\.css\?v=\w+','site.css?v='+sv,t); t=t.replace('family=Fraunces:opsz,wght@9..144,600&family=Geist:wght@300..700&','').replace('family=Fraunces:opsz,wght@9..144,600&amp;family=Geist:wght@300..700&amp;','')
             t=t.replace('class="blank" aria-label','class="blank" role="img" aria-label').replace('<div class="tablewrap">','<div class="tablewrap" tabindex="0" role="region" aria-label="Table">')
             t=t.replace('<div class="mixwrap">','<div class="mixwrap" tabindex="0" role="region" aria-label="How the tests compare">')
-            t=re.sub(r'\b628\b','630',t)
+            t=recount(t)
             assert tp in t and sf in t,p
             if n=='11' and 'class="hside"' not in t:
                 g=G.get(cur,'learn'); art=subprocess.run(['node','-e',open(TT+'/parts/art.js').read()+f';console.log(ART.{g})'],capture_output=True,text=True).stdout.strip(); t=re.sub(r'(<div class="hero wrap">.*?)(</div></header>)',lambda m:m[1]+'<div class="hart">'+art+'</div>'+m[2],t,count=1,flags=re.S)

@@ -1,0 +1,4 @@
+.in9 .wl-box{width:min(520px,100%);padding:36px 36px 30px}.in9 h2{margin:0;font-size:clamp(30px,5vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+.in9 ul{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:12px;margin:26px 0;padding:18px 0;border-block:1px solid #ddd5d7;list-style:none}.in9 li{color:#4d3f43;font-size:16px;line-height:1.3}.in9 li b{display:block;color:#8a1c34;font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.in9 .by9{line-height:1.6}.in9 .by9 a{color:#8a1c34;font-weight:600;text-underline-offset:3px}
+@media (max-width:480px){.in9 .wl-box{padding:26px 20px 22px}.in9 li b{font-size:26px}}

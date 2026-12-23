@@ -22,7 +22,7 @@ bar = function(){
 };
 footer = function(){
   const col = ([id, l, xs]) => '<nav aria-label="' + l + ' links"><h2>' + l + "</h2>" + xs.map(x => '<a href="' + href7(x[0]) + '">' + x[1] + "</a>").join("") +
-    (id === "learn" ? '<a href="' + esc(guideLink()) + '" target="_blank" rel="noopener">Problem-solving guide (PDF)</a><button class="linkbtn" data-act="tour">Take the tour</button>' : "") + "</nav>";
+    (id === "learn" ? '<a href="' + esc(guideLink()) + '" target="_blank" rel="noopener">Problem-solving guide (PDF)</a><button class="linkbtn" data-act="tour">What is Margin?</button>' : "") + "</nav>";
   return '<footer class="foot wrap"><div><a class="brand sm" href="#home" aria-label="Margin home">' + WORDMARK + "</a><p>Independent SAT practice by Lamai Hons. Not affiliated with College Board.</p></div>" + GROUPS.map(col).join("") +
     '<nav aria-label="More links"><h2>More</h2><a href="/sat-practice-tests/">Free SAT practice tests</a><a href="/sat-question-bank/">Hard SAT questions</a><a href="/sat-math-concepts/">SAT Math concepts</a><a href="/sat-guide/">How the tests are made</a><a href="/about/">About</a>' + (T.footBlog ? '<a href="/blog/">Blog</a>' : "") + '<a href="/privacy/">Privacy</a>' + (donateLink() ? '<a href="' + esc(donateLink()) + '" target="_blank" rel="noopener">Donate</a>' : "") + "</nav></footer>";
 };

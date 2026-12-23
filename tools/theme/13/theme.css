@@ -1,6 +1,8 @@
 /*@include 10/theme.css*/
 /*@include parts/cheer.css*/
 /*@include parts/check.css*/
+/*@include parts/intro.css*/
+/*@include parts/report.css*/
 .shell .band.tall .hero.s6{padding-top:40px;padding-bottom:38px}
 .ll{max-height:min(560px,70vh);overflow-y:auto}.ll li b{line-height:1.25}.ll .lh b{margin-left:4px;color:var(--ink)}
 .shell .bar .lk .ll{min-width:min(520px,90vw)}

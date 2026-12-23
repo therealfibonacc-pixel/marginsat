@@ -2,8 +2,10 @@
 /*@include parts/search2.js*/
 /*@include parts/cheer.js*/
 /*@include parts/check.js*/
+/*@include parts/report.js*/
 /*@include parts/nav.js*/
 const QN = BANKMETA.index.length + CONCEPTS.reduce((a, c) => a + c.n, 0) + 490;
+/*@include parts/intro.js*/
 /* Schools Margin students got into. assets/schools.json holds the list: name, color and an optional image.
    Edit it at /schools-editor/, where a change shows only in your own browser until the file is updated. */
 let SCHOOLS = [["Harvard","#a51c30"],["Yale","#00356b"],["UMass Amherst","#881c1c"],["Stanford","#8c1515"],["University of Washington","#4b2e83"],["MIT","#750014"],["Brown","#4e3629"],["Dartmouth","#00693e"],["Penn","#011f5b"],["UBC","#002145"]].map(([name, color]) => ({name, color, image:""}));

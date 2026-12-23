@@ -1,0 +1,31 @@
+/* ================= the score report, laid out as a document ================= */
+const RPT = true;
+const rule8 = (v, lo, hi, step) => { const t = []; for(let x = lo; x <= hi; x += step) t.push(x); return '<div class="rl8" aria-hidden="true"><span class="rt8">' + t.map(x => "<i></i>").join("") + '</span><b style="left:' + ((v - lo) / (hi - lo) * 100).toFixed(1) + '%"></b><span class="rn8"><em>' + lo + "</em><em>" + hi + "</em></span></div>"; };
+const finish8 = (title, v, of) => '<div class="in8"><span class="rw8">Margin</span><h2 id="ch-h">' + title + ' complete</h2><div class="ln8"></div><p class="big8" aria-label="' + v + '">' + v + '</p><p class="of8">' + of + '</p><div class="ln8 b"></div><p class="nt8">Practice score. Not an official SAT score.</p><button class="btn primary lg" data-ch="go">View score report</button></div>';
+const count8 = (n, to, from) => { if(still7()) return; n.textContent = from; const t0 = performance.now() + 900; const f = t => { if(!n.isConnected) return; const p = Math.max(0, Math.min(1, (t - t0) / 1300)), e = 1 - Math.pow(1 - p, 4); n.textContent = p === 1 ? to : Math.round((from + (to - from) * e) / 10) * 10; if(p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+if(RPT){ const old = reviewView;
+  reviewView = function(id){
+    const a = S.attempts[id], out = old(id); if(!a || a.items || !TESTDATA[a.test] || !a.modules.some(k => a.results[k])) return out;
+    const e = estimate(a), sc = sectionScores(a), mods = a.modules.filter(k => a.results[k]), L = attemptLabel(a), D = {}; let marked = 0, blank = 0, slow = 0, right = 0, tot = 0, used = 0;
+    for(const k of mods){ const r = a.results[k]; if(skippedMod(r)) continue; used += r.timeUsed; for(const q of Exam.qs(a.test, k, a)){ const d = D[q.domain] = D[q.domain] || {rw:MODS[k].kind === "rw", c:0, n:0}; d.n++; tot++; if(r.correct[q.n]){ d.c++; right++; } if(isBlank(r.answers[q.n])) blank++; if(r.flags.includes(q.n)) marked++; if((r.times[q.n] || 0) > slowLimit(k)) slow++; } }
+    const what = a.kind === "full" ? "Practice Test " + esc(a.test) : "Practice Test " + esc(a.test) + ", " + (a.kind === "section" ? L.what : MODNAME[a.modules[0]]);
+    const F = [["Name", esc(S.handle || "") || "&nbsp;"], ["Test", what], ["Date", dateStr(a.createdAt)], ["Time used", used < 60 ? "Under 1 min" : (used >= 3600 ? Math.floor(used / 3600) + " h " : "") + Math.floor(used % 3600 / 60) + " min"]];
+    const sec = (l, v, raw, of) => '<div class="ss8"><h3>' + l + '</h3><p class="sv8">' + (v == null ? '<span class="na8">Not scored</span>' : v) + "</p>" + (v == null ? "" : rule8(v, 200, 800, 100)) + '<p class="sr8">' + raw + " of " + of + " correct</p></div>";
+    const has = s => a.modules.some(k => MODS[k].kind === s), order = Object.keys(BANKMETA.skills.rw).concat(Object.keys(BANKMETA.skills.math)), ds = order.filter(d => D[d]).concat(Object.keys(D).filter(d => !order.includes(d)));
+    const dom = s => { const l = ds.filter(d => D[d].rw === s); return l.length ? '<div><h3>' + (s ? "Reading and Writing" : "Math") + "</h3>" + l.map(d => '<div class="dr8"><span>' + esc(d) + "</span><b>" + D[d].c + " / " + D[d].n + '</b><span class="db8" aria-hidden="true">' + Array.from({length:8}, (_, i) => '<i style="--f:' + Math.max(0, Math.min(1, D[d].c / D[d].n * 8 - i)).toFixed(2) + '"></i>').join("") + "</span></div>").join("") + "</div>" : ""; };
+    const doc = '<article class="rp8" aria-labelledby="rp-h"><header class="rh8"><div><span class="rw8">Margin</span><h1 id="rp-h">Practice Score Report</h1></div><p class="pr8">Practice test<span>Not an official SAT score</span></p></header>' +
+      '<dl class="rf8">' + F.map(([k, v]) => "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>").join("") + "</dl>" +
+      (e || sc ? '<section class="rs8' + (e ? "" : " one") + '">' + (e ? '<div class="tt8"><h2>Total score</h2><p class="tv8">' + e.total + "</p><p>400 to 1600</p></div>" : "") + '<div class="sg8">' + (has("rw") && a.kind !== "module" ? sec("Reading and Writing", sc ? sc.rw : null, sc ? sc.rawRW : 0, 54) : "") + (has("math") && a.kind !== "module" ? sec("Math", sc ? sc.math : null, sc ? sc.rawM : 0, 44) : "") + "</div></section>" : '<section class="rs8 one"><div class="tt8"><h2>Correct</h2><p class="tv8">' + right + "<small> / " + tot + "</small></p></div></section>") +
+      '<section class="rk8"><h2>Knowledge and skills</h2><div class="dg8">' + dom(true) + dom(false) + "</div></section>" +
+      '<section class="rm8"><h2>Modules</h2><div class="tw8" tabindex="0" role="region" aria-label="Modules"><table><thead><tr><th scope="col">Module</th><th scope="col">Correct</th><th scope="col">Time used</th><th scope="col">Time allowed</th></tr></thead><tbody>' + mods.map(k => { const r = a.results[k], s = skippedMod(r); return '<tr><th scope="row">' + (MODS[k].kind === "rw" ? "Reading and Writing" : "Math") + ", Module " + k.slice(-1) + "</th><td>" + (s ? "Skipped" : r.score + " / " + r.total) + "</td><td>" + (s ? "" : fmt(r.timeUsed)) + "</td><td>" + modMins(a, k) + ":00</td></tr>"; }).join("") + "</tbody></table></div>" +
+      '<p class="rx8"><span>Left blank <b>' + blank + "</b></span><span>Marked for review <b>" + marked + "</b></span><span>Over pace <b>" + slow + "</b></span></p></section>" +
+      '<footer class="ro8"><p>This is a practice score, estimated from a Margin practice test. It is not an official SAT score and can’t be sent to colleges. Margin is not affiliated with College Board.</p><button type="button" class="btn sm" data-print8>Print or save as PDF</button></footer></article>';
+    const cut = out[1].indexOf('<div class="qwrap">'); return ["", doc + out[1].slice(cut)];
+  };
+  /* a scored test or section ends on the number alone */
+  const cheer0 = cheer;
+  cheer = o => { const v = o.score || (o.parts && o.parts[0][0] === "Section score" ? o.parts[0][1] : 0); if(!v) return cheer0(o);
+    cheer0(Object.assign({}, o, {quiet:true, big:false})); const box = CH.el.querySelector(".ch7"); box.className = "fn8";
+    box.innerHTML = finish8(o.title, v, o.score ? "400 to 1600" : "200 to 800"); box.querySelector("button").focus({preventScroll:true}); count8(box.querySelector(".big8"), v, o.score ? 400 : 200); };
+  document.addEventListener("click", ev => { if(ev.target.closest("[data-print8]")) window.print(); });
+}
