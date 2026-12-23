@@ -27,6 +27,29 @@ def recount(t):
     t=re.sub(r'628 harder questions',N+' more questions',t); t=re.sub(r'628 hard questions',N+' questions',t); t=re.sub(r'\b628\b',N,t); t=re.sub(r'(>|of |holds )'+N.replace(',','')+r'\b',r'\g<1>'+N,t)
     t=t.replace('So the bank’s Math questions are written so that','So the bank’s harder Math questions are written so that').replace('questions written to be harder than the five tests:','questions, most of them harder than the five tests:').replace('questions written to be harder than the tests:','questions, most of them harder than the tests:').replace('original questions written to be harder than the test, with','original questions, most of them harder than the test, with').replace('original SAT questions written to be harder than the real test,','original SAT questions, most harder than the real test,').replace('questions are written to be harder','questions are mostly written to be harder')
     return t
+def articles(out,page,rd):
+    '''Posts with a url get a full page of their own, written into the HTML so search engines can read them.'''
+    P=json.load(open(out+'/assets/posts.json')); A=[p for p in P if p.get('url')]
+    if not A: return
+    e=H.escape; site='https://marginsat.com'; day=lambda d:__import__('datetime').date.fromisoformat(d).strftime('%B %-d, %Y')
+    r=subprocess.run(['node','-e',rd('post.js')+';console.log(JSON.stringify(JSON.parse(require("fs").readFileSync(0,"utf8")).map(p=>post(p))))'],input=json.dumps(A),capture_output=True,text=True); assert not r.returncode,r.stderr
+    for p,body in zip(A,json.loads(r.stdout)):
+        url=site+p['url']; img=url+'cover.png'; path=p['url'].strip('/')
+        page(path,e(p['seo']),e(p['title']),'BYLINE','<article class="post doc bp">'+body+'</article><aside class="bcta"><b>Try a harder SAT practice test, free.</b><a class="btn primary" href="/#tests">Start Test 1</a></aside><p style="margin-top:36px"><a href="/blog/">All posts</a></p>',True)
+        f=out+'/'+path+'/index.html'; t=open(f).read(); t=t.replace('<p class="lead">BYLINE','<p class="lead by-l">By <a href="/about/" rel="author">Lamai Hons</a>, <time datetime="'+p['date']+'">'+day(p['date'])+'</time>')
+        for k in ('name="description"','property="og:description"'): t=re.sub('(<meta '+k+' content=")[^"]*',lambda m:m[1]+e(p['desc']),t)
+        t=t.replace('<meta property="og:type" content="website">','<meta property="og:type" content="article"><meta property="article:published_time" content="'+p['date']+'"><meta property="article:author" content="'+site+'/about/">').replace(site+'/og.png',img)
+        faq=re.findall(r'<h3>([^<]*\?)</h3><p>(.*?)</p>',body.split('Frequently asked questions</h2>')[-1]) if 'Frequently asked questions</h2>' in body else []
+        strip=lambda h:H.unescape(re.sub('<[^>]+>','',h)); me={'@type':'Person','name':'Lamai Hons','url':site+'/about/','sameAs':['https://www.instagram.com/lamai.hons/']}
+        g=[{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Margin','item':site+'/'},{'@type':'ListItem','position':2,'name':'Blog','item':site+'/blog/'},{'@type':'ListItem','position':3,'name':p['title']}]},
+           {'@type':'BlogPosting','@id':url+'#post','mainEntityOfPage':url,'headline':p['title'],'description':p['desc'],'image':[img],'datePublished':p['date'],'dateModified':p.get('updated',p['date']),'author':me,'publisher':{'@type':'Organization','name':'Margin','url':site+'/','logo':{'@type':'ImageObject','url':site+'/apple-touch-icon.png'}},'inLanguage':'en-US','wordCount':len(strip(body).split())}]
+        if faq: g.append({'@type':'FAQPage','mainEntity':[{'@type':'Question','name':strip(q),'acceptedAnswer':{'@type':'Answer','text':strip(x)}} for q,x in faq]})
+        t=t.replace('</head>','<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False).replace('</','<\\/')+'</script>\n</head>',1); open(f,'w').write(t)
+        c=TT+'/13/content/'+path.split('/')[-1]+'.png'
+        if os.path.exists(c): shutil.copy(c,out+'/'+path+'/cover.png')
+    f=out+'/blog/index.html'; t=open(f).read(); t=t.replace('<section class="sheet" id="bl"></section>','<section class="sheet" id="bl"><ul class="bloglist">'+''.join('<li><a href="'+p['url']+'">'+e(p['title'])+'</a><p>'+e(p['desc'])+'<br>'+day(p['date'])+'</p></li>' for p in A)+'</ul></section>'); t=re.sub(r'<title>.*?</title>','<title>SAT Blog: Free Practice, Tips and Strategy | Margin</title>',t); t=re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*',lambda m:m[1]+'Guides to free digital SAT practice and strategy from the maker of Margin.',t); open(f,'w').write(t)
+    f=out+'/sitemap.xml'; t=open(f).read(); last=max(p.get('updated',p['date']) for p in A)
+    add='<url><loc>'+site+'/blog/</loc><lastmod>'+last+'</lastmod></url>\n'+''.join('<url><loc>'+site+p['url']+'</loc><lastmod>'+p.get('updated',p['date'])+'</lastmod><priority>0.8</priority></url>\n' for p in A); t=t.replace('</urlset>',add+'</urlset>'); open(f,'w').write(t)
 def posts():
     P=[]
     for f in sorted(os.listdir(TT+'/posts')):
@@ -105,6 +128,8 @@ def build(n,pw,live=False):
     layer='let moduleDone, testDone, groupOf;\n{\n'+open(TT+'/common.js').read().replace('const groupOf =','groupOf =')+inc(open(f'{TT}/{n}/home.js').read()).replace('/*POSTS*/[]',json.dumps([{k:p[k] for k in('title','slug','sum')} for p in posts()],ensure_ascii=False)).replace('/*VIDEOS*/[]',json.dumps(V,ensure_ascii=False) if n=='13' else '[]')+'}\n'
     if os.environ.get('REPORT'): layer=layer.replace('/*RPT*/false','true')
     if n=='13': layer=layer.replace('const BLOG = true','const BLOG = false').replace(json.dumps([{k:p[k] for k in('title','slug','sum')} for p in posts()],ensure_ascii=False),'[]')
+    AP=[p for p in json.load(open('/home/claude/marginsat/assets/posts.json')) if p.get('url')] if n=='13' else []
+    if AP: layer=layer.replace('const PAGES6 = [','const PAGES6 = ['+''.join(json.dumps([p['url'],p['title'],'Blog',p['desc']],ensure_ascii=False)+',' for p in AP),1)
     x=rep(x,'\nS.route = parseHash();\nif(document.querySelector("#app [data-pre]"))','\n'+layer+'\nS.route = parseHash();\nif(document.querySelector("#app [data-pre]"))')
     x=re.sub(r'BANKMETA\.index\.length \+ (?=["\'])','BANKMETA.index.length.toLocaleString("en-US") + ',x).replace(' + " hard questions, by skill',' + " questions, by skill')
     x=recount(x)
@@ -151,7 +176,7 @@ def build(n,pw,live=False):
         open(out+'/assets/schools.json','w').write(json.dumps([{'name':a,'color':c,'image':''} for a,c in [('Harvard','#a51c30'),('Yale','#00356b'),('UMass Amherst','#881c1c'),('Stanford','#8c1515'),('University of Washington','#4b2e83'),('MIT','#750014'),('Brown','#4e3629'),('Dartmouth','#00693e'),('Penn','#011f5b'),('UBC','#002145')]],indent=1))
         def page(path,title,h1,lead,src,idx=False):
             t=open(out+'/about/index.html').read(); t=re.sub(r'<title>.*?</title>','<title>'+title+'</title>'+('' if idx else '<meta name="robots" content="noindex">'),t)
-            t=t.replace('https://marginsat.com/about/','https://marginsat.com/'+path+'/') if idx else re.sub(r'<link rel="canonical"[^>]*>','',t); t=re.sub(r'<script type="application/ld\\+json">.*?</script>','',t,flags=re.S); t=re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*',lambda m:m[1]+lead,t); t=re.sub(r'(<meta property="og:title" content=")[^"]*',lambda m:m[1]+title,t)
+            t=t.replace('https://marginsat.com/about/','https://marginsat.com/'+path+'/') if idx else re.sub(r'<link rel="canonical"[^>]*>','',t); t=re.sub(r'<script type="application/ld\+json">.*?</script>','',t,flags=re.S); t=re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*',lambda m:m[1]+lead,t); t=re.sub(r'(<meta property="og:title" content=")[^"]*',lambda m:m[1]+title,t)
             t=re.sub(r'<h1 class="title">.*?</h1>(<p class="lead">.*?</p>)?',lambda m:'<h1 class="title">'+h1+'</h1><p class="lead">'+lead+'</p>',t,count=1,flags=re.S)
             t=re.sub(r'(<main class="main wrap" id="main">).*?</main>',lambda m:m[1]+src+'</main>',t,flags=re.S); os.makedirs(out+'/'+path,exist_ok=True); open(out+'/'+path+'/index.html','w').write(t)
         rd=lambda f:open(TT+'/13/'+f).read()
@@ -160,6 +185,7 @@ def build(n,pw,live=False):
         for f in ('schools.json','posts.json'):  # his own edits on GitHub win
             if os.path.exists('/home/claude/marginsat/assets/'+f): shutil.copy('/home/claude/marginsat/assets/'+f,out+'/assets/'+f)
         page('blog','Margin blog','Blog','Posts from Margin.','<section class="sheet" id="bl"></section><script>'+rd('post.js')+rd('blog.js')+'</script>',True)
+        articles(out,page,rd)
         page('blog-editor','Blog editor','Write a post','Write, add or delete posts. Changes show in this browser only until you update the file.',rd('blogedit.html').replace('/*POSTJS*/',rd('post.js')))
         pp=out+'/paper/index.html'; t=open(pp).read(); k=t.index('</style>',t.index('--desk:#efefef'))
         t=t[:k]+'''

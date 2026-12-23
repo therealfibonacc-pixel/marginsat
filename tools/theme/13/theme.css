@@ -47,3 +47,8 @@
 .shell .bar .lk input{min-height:42px;padding:0 0 0 14px;border:0;border-radius:4px;background:none;font-size:16px;font-weight:500}
 .shell .bar .lk button{min-width:44px;justify-content:center;padding:0 10px;border:0;border-radius:4px;background:none;color:#1d1215}.shell .bar .lk button:hover{background:#f0f0f0}.shell .bar .lk svg{width:20px;height:20px}
 @media (max-width:760px){.shell .bar .lk{width:100%}.shell .bar .lk .ll{right:0;min-width:0}}
+
+.bp{max-width:760px;min-width:0}.shell .main:has(.bp)>.sheet,.shell .main:has(.bp){min-width:0}.shell .main:has(.bp){grid-template-columns:minmax(0,1fr)}.shell .bp p,.shell .bp li{max-width:none;font-size:18px;line-height:1.62;color:#2f2327}.bp p,.bp ul,.bp ol{margin:0 0 18px}.bp li+li{margin-top:8px}.shell .bp h3{margin:28px 0 10px}.shell .bp h2{margin-bottom:14px}
+.bp blockquote{margin:0 0 22px;padding:16px 20px;border-left:4px solid var(--accent);background:#faf3f4}.bp blockquote p{margin:0}.bp .tablewrap{overflow-x:auto;margin:0 0 22px}
+.pt{width:100%;min-width:640px;border-collapse:collapse;font-size:16px;line-height:1.4}.pt th,.pt td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}.pt thead th{border-bottom:2px solid var(--ink);font-weight:700}.pt tbody th{font-weight:650}
+.bcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:760px;margin-top:0;padding:24px 26px;border-radius:14px;background:#fbe7ea}.bcta b{font-size:var(--t1)}.shell .band .by-l a{color:#fff!important}
