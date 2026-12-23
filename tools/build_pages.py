@@ -40,7 +40,7 @@ BANK = json.loads(rd("bank/bank.json"))
 DATA = json.loads(rd(sorted(glob.glob(os.path.join(ROOT, "data", "tests.*.json")))[0]))
 DOMS = ["Algebra", "Advanced Math", "Problem-Solving and Data Analysis", "Geometry and Trigonometry"]
 LEVELS = {1: "Level 1 · Warm-up", 2: "Level 2 · Test level", 3: "Level 3 · Beyond the test"}
-TIERS = {1: "Hard", 2: "Harder", 3: "Hardest", 4: "Extreme"}
+TIERS = {2: "Medium", 3: "Hard", 4: "Extreme"}
 
 WORDMARK = '<span class="wordmark" aria-hidden="true">Margin</span>'
 NAV = [("/sat-practice-tests/", "Practice tests"), ("/sat-question-bank/", "Question bank"),
@@ -333,7 +333,7 @@ def bank_page():
     def split(t):
         r = sum(1 for q in idx if q["t"] == t and q["sec"] == "rw"); m = tiers[t] - r
         if t == 4:
-            return "Math only. Past anything on the real test, on purpose."
+            return str(r) + " Reading and Writing, " + str(m) + " Math. Past the real test, on purpose."
         return str(r) + " Reading and Writing, " + str(m) + " Math"
     tiers_html = '<div class="tiers">' + "".join("<div><b>" + str(tiers[t]) + "</b><span>" + TIERS[t] + "</span><small>" + split(t) + "</small></div>" for t in TIERS) + "</div>"
     sk = BANKMETA["skills"]
@@ -358,17 +358,17 @@ def bank_page():
     samples = sheet('<div class="exs">' + "".join(example(q, ("Reading and Writing" if q["sec"] == "rw" else "Math") + " · " + q["skill"] + " · " + TIERS[q["tier"]],
                                                           src='Bank question <a href="/#bank/' + q["id"] + '">' + q["id"] + "</a>") for q in picks) + "</div>", h2="Four sample questions")
     about = sheet('<div class="doc" style="padding:0">'
-                  "<p>The bank holds " + str(len(idx)) + " questions written to be harder than the five tests: " + str(rwn) + " in Reading and Writing and " + str(mn) + " in Math, spread across all 30 of College Board’s skills. None of them appear in the tests.</p>"
-                  "<h3>Built to beat the calculator</h3><p>Desmos is allowed on the whole Math section, and it can solve any equation you can type in. So the bank’s Math questions are written so that typing it in isn’t enough: the equation has an unknown constant, the answer is an expression or a count, the graph only exists after a word problem is set up, or the figure has no coordinates at all.</p>"
+                  "<p>The bank holds " + str(len(idx)) + " questions: " + str(rwn) + " in Reading and Writing and " + str(mn) + " in Math, spread across all 30 of College Board’s skills. None of them appear in the tests.</p>"
+                  "<h3>Built to beat the calculator</h3><p>Desmos is allowed on the whole Math section, and it can solve any equation you can type in. So the bank’s harder Math questions are written so that typing it in isn’t enough: the equation has an unknown constant, the answer is an expression or a count, the graph only exists after a word problem is set up, or the figure has no coordinates at all.</p>"
                   "<h3>Every trap named</h3><p>Wrong answers are built from the mistakes strong students actually make: an answer true to one sentence but not another, the right idea in the wrong direction, a percent taken of the wrong base, or stopping one step early. Every explanation says which trap each wrong answer sets.</p>"
                   "<h3>Tailored practice</h3><p>Margin keeps a running estimate of how likely you are to get a hard question right in each skill, from every answer you give. Tailored sets weigh each skill by how often it shows up on the real test and how often you miss it, pitch questions just past comfortable, mix skills, and bring missed questions back a day later, then 3, 7 and 16 days after each right answer.</p>"
                   '<p><a href="/sat-guide/#g-bank">How the bank and Tailored practice work, with sources</a></p></div>', h2="What makes it different")
-    body = sheet(tiers_html, h2="Four levels of hard") + about + samples + sheet(skills_tbl, h2="Every skill on the test") + cta(
+    body = sheet(tiers_html, h2="Three levels") + about + samples + sheet(skills_tbl, h2="Every skill on the test") + cta(
         "Start with a Tailored set", "It works from your first answer and gets sharper with every set. Free, no account.", "/#bank", "Open the question bank")
     path = "/sat-question-bank/"
     wr("sat-question-bank/index.html",
-       page(path, "Hard SAT Practice Questions: 628-Question Bank With Explanations", clip("628 original SAT questions written to be harder than the real test, across all 30 College Board skills, with every trap explained and Tailored practice built from your misses. Free.", 165),
-            "Hard SAT practice questions", "A bank of " + str(len(idx)) + " original questions written to be harder than the test, with every trap explained. Tailored practice aims each set at your misses.",
+       page(path, "Hard SAT Practice Questions: Free Bank With Explanations", clip("628 original SAT questions, from Medium to Extreme, across all 30 College Board skills, with every trap explained and Tailored practice built from your misses. Free.", 165),
+            "Hard SAT practice questions", "A bank of " + str(len(idx)) + " original questions, from Medium to Extreme, with every trap explained. Tailored practice aims each set at your misses.",
             body, side=side([(str(len(idx)), "questions"), ("30", "College Board skills")]), katex=True, nav_on=path,
             hero_btns='<div class="row"><a class="btn primary" href="/#bank">Open the question bank</a></div>'))
     return [path]
@@ -395,7 +395,7 @@ def about_page():
                  "<p>Margin is free SAT practice made by Lamai Hons. "
                  "It started as the practice he wanted for himself: tests that feel like Bluebook, questions harder than the real thing, and explanations that name the trap instead of just giving the answer.</p>"
                  "<h3>What’s here</h3><ul><li><a href=\"/sat-practice-tests/\">Five full-length practice tests</a> in a Bluebook-style screen, plus PDFs for <a href=\"/paper/\">paper mode</a>.</li>"
-                 "<li>A <a href=\"/sat-question-bank/\">bank of 628 hard questions</a> with Tailored practice built from your misses.</li>"
+                 "<li>A <a href=\"/sat-question-bank/\">bank of 628 questions</a> with Tailored practice built from your misses.</li>"
                  "<li><a href=\"/sat-math-concepts/\">26 SAT Math concept drills</a>, one idea at a time.</li>"
                  "<li><a href=\"/the-art-of-solving-problems.pdf\">The Art of Solving Problems</a>, a guide to how top scorers read, plan, choose and check.</li></ul>"
                  "<h3>How it’s made</h3><p>Every test and bank question is written from scratch and tagged with College Board’s own skill names. Math answers are checked by solving each question again independently, and every Reading and Writing question is reread to make sure exactly one answer holds up. "
@@ -406,7 +406,7 @@ def about_page():
                  "</div>")
     path = "/about/"
     person = {"@type": "AboutPage", "url": SITE + path, "mainEntity": {"@id": SITE + "/#org"}}
-    wr("about/index.html", page(path, "About Margin", "Margin is free, independent SAT practice made by Lamai Hons: five Bluebook-style tests, a bank of 628 hard questions, and 26 SAT Math concept drills.",
+    wr("about/index.html", page(path, "About Margin", "Margin is free, independent SAT practice made by Lamai Hons: five Bluebook-style tests, a bank of 628 questions, and 26 SAT Math concept drills.",
                                 "About Margin", "Free, independent SAT practice for the digital SAT.", body, ld=[person]))
     return [path]
 
