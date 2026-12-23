@@ -2,6 +2,7 @@
 /*@include parts/cheer.css*/
 /*@include parts/check.css*/
 /*@include parts/intro.css*/
+/*@include parts/feedback.css*/
 /*@include parts/report.css*/
 .shell .band.tall .hero.s6{padding-top:40px;padding-bottom:38px}
 .ll{max-height:min(560px,70vh);overflow-y:auto}.ll li b{line-height:1.25}.ll .lh b{margin-left:4px;color:var(--ink)}
@@ -52,3 +53,5 @@
 .bp blockquote{margin:0 0 22px;padding:16px 20px;border-left:4px solid var(--accent);background:#faf3f4}.bp blockquote p{margin:0}.bp .tablewrap{overflow-x:auto;margin:0 0 22px}
 .pt{width:100%;min-width:640px;border-collapse:collapse;font-size:16px;line-height:1.4}.pt th,.pt td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}.pt thead th{border-bottom:2px solid var(--ink);font-weight:700}.pt tbody th{font-weight:650}
 .bcta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:760px;margin-top:0;padding:24px 26px;border-radius:14px;background:#fbe7ea}.bcta b{font-size:var(--t1)}.shell .band .by-l a{color:#fff!important}
+/* tables on the test screen get their grid lines back */
+.bb table.data{border-collapse:collapse;margin:0 auto 18px;font-size:15px}.bb table.data caption{padding-bottom:8px;font-weight:700}.bb table.data th,.bb table.data td{border:1px solid #8f8f8f;padding:8px 14px;text-align:center}

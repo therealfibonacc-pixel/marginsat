@@ -1,0 +1,4 @@
+.shell .fb9 .revform{max-width:none}.fb9 .revform label,.fb9 .revform .err{grid-column:1/-1}.fb9 fieldset{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;border:0}
+.shell .fb9 fieldset label{position:relative;display:inline-flex;font-weight:600;cursor:pointer}.fb9 fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.fb9 fieldset span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid #1d1215;border-radius:9px;background:#fff;transition:background-color .15s,color .15s}
+.fb9 fieldset input:checked+span{border-color:#8a1c34;background:#8a1c34;color:#fff}.fb9 fieldset input:focus-visible+span{outline:3px solid #8a1c34;outline-offset:2px}.fb9 .err{margin:0;color:var(--bad);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.fb9 fieldset input:checked+span{animation:bp9 .28s cubic-bezier(.2,1.7,.4,1)}@keyframes bp9{0%{transform:scale(.94)}}}

@@ -6,6 +6,7 @@
 /*@include parts/nav.js*/
 const QN = BANKMETA.index.length + CONCEPTS.reduce((a, c) => a + c.n, 0) + 490;
 /*@include parts/intro.js*/
+/*@include parts/feedback.js*/
 /* Schools Margin students got into. assets/schools.json holds the list: name, color and an optional image.
    Edit it at /schools-editor/, where a change shows only in your own browser until the file is updated. */
 let SCHOOLS = [["Harvard","#a51c30"],["Yale","#00356b"],["UMass Amherst","#881c1c"],["Stanford","#8c1515"],["University of Washington","#4b2e83"],["MIT","#750014"],["Brown","#4e3629"],["Dartmouth","#00693e"],["Penn","#011f5b"],["UBC","#002145"]].map(([name, color]) => ({name, color, image:""}));
@@ -30,5 +31,5 @@ const T = {nav:"menus", backBusy:true, footBlog:true,
     const busy = s && !(S.confirm === "discard") ? '<div class="rs"><span>' + (isTailored(s.test) ? "Your tailored set" : isDrill(s.test) ? "Your redo drill" : "Practice Test " + esc(s.test)) + ' is in progress.</span><button class="btn primary" data-act="resume">Resume</button><button class="btn dark" data-act="discard">Discard</button></div>'
       : s ? '<div class="rs"><span class="ask">Discard this attempt?</span><button class="btn dark" data-act="cancel">Keep it</button><button class="btn primary" data-act="discard-yes">Discard</button></div>' : "";
     return '<div class="hero wrap s6"><h1 class="title">' + greeting() + '</h1><p class="lead">' + (e ? "Your latest score is " + e + ". " : "") + "What do you want to practice?</p>" + box6("lk-home", true) + sugs() + (busy || (n.kind === "fresh" ? '<p class="full">Or <button class="linkbtn" data-act="start" data-test="' + n.t + '" data-kind="full">start Test ' + n.t + "</button>.</p>" : "")) + "</div>" + schoolBand(); },
-  home({fresh, mid}){ return (fresh ? proof6() : mid) + testsSheet() + skillsSheet() + theorySheet() + (fresh ? "" : proof6()) + blogSheet() + reviewsSheet() + faqSheet() + whoSheet(); }
+  home({fresh, mid}){ return (fresh ? proof6() : mid) + testsSheet() + skillsSheet() + theorySheet() + (fresh ? "" : proof6()) + blogSheet() + reviewsSheet() + feedbackSheet() + faqSheet() + whoSheet(); }
 };
