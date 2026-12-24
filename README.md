@@ -30,5 +30,8 @@ Reviews: the form on the home page posts to a small Netlify project, `marginsat-
 
 Ads appear in one labeled slot near the bottom of the home page, reports, history, the bank and concept pages, and the landing pages. Never in the test screen, single bank questions, or paper mode. Add `?adpreview=1` to any URL to see where the slot goes before AdSense is set up (`?adpreview=0` turns the preview off).
 
+### Welcome video
+The popup new visitors see once (`Tour.start` in `index.html`, source in `tools/theme/parts/intro.js` and `intro.css`) holds Lamai's 55-second intro. Its files are in `assets/intro/`: `welcome.mp4`, `welcome.jpg` (the still shown before it plays) and `welcome.vtt` (captions). It loads only when someone presses play. "What is Margin?" in the footer reopens the popup.
+
 ### Score reports in the margins
 Students send score screenshots through the "Share your score" form (Netlify form `score` on marginsat-reviews, with an image upload and a consent box). To add one: download it from Netlify, blur or crop any name, save a 300px-wide `.webp` in `assets/scores/`, add it to `SCORES` in `index.html`, then run the prerender. The columns only show on screens 1280px and wider, and never on the test screen.
