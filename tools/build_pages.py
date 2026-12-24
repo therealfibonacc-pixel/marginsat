@@ -130,7 +130,7 @@ def page(path, title, desc, h1, lead, body, crumbs=(), side="", hero_btns="", ka
 <meta property="og:title" content="{E(og_title or title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og.png?v=2">
+<meta property="og:image" content="{SITE}/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

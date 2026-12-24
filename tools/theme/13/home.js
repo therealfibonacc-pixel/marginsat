@@ -5,6 +5,8 @@
 /*@include parts/report.js*/
 /*@include parts/nav.js*/
 const QN = BANKMETA.index.length + CONCEPTS.reduce((a, c) => a + c.n, 0) + 490;
+/* the total the site shows: 3,000+ until the real count passes it, then the real count */
+const QMIN = 3000, QTEXT = QN < QMIN ? QMIN.toLocaleString("en-US") + "+" : QN.toLocaleString("en-US");
 /*@include parts/intro.js*/
 /*@include parts/feedback.js*/
 /* Schools Margin students got into. assets/schools.json holds the list: name, color and an optional image.
@@ -26,7 +28,7 @@ const sugs = () => '<div class="sug">' + SUG6.map(s => '<button type="button" da
 const T = {nav:"menus", backBusy:true, footBlog:true,
   navHTML(){ return '<nav class="gn" aria-label="Main">' + GROUPS.map(([id, l, xs]) => '<div class="g g-' + id + " dd" + (groupOf(S.route.name) === id ? " on" : "") + '"><button type="button" aria-expanded="false" aria-controls="dd-' + id + '">' + l + '</button><div class="dm" id="dd-' + id + '">' + xs.map(x => go7(x)).join("") + "</div></div>").join("") + "</nav>"; }, acct:acctBtn, route:acctRoute,
   barExtra(){ return S.route.name === "home" ? "" : box6("lk-bar", false); },
-  hero(){ return '<div class="hero wrap s6"><h1 class="title">What do you want to practice?</h1><p class="lead">Free SAT practice, harder than the real test. Search ' + QN.toLocaleString("en-US") + " questions.</p>" + box6("lk-home", true) + sugs() + '<p class="full">Not sure? <button class="linkbtn" data-act="start" data-test="1" data-kind="full">Take a full test</button> and Margin finds your weak spots.</p></div>' + schoolBand(); },
+  hero(){ return '<div class="hero wrap s6"><h1 class="title">What do you want to practice?</h1><p class="lead">Free SAT practice, harder than the real test. Search ' + QTEXT + " questions.</p>" + box6("lk-home", true) + sugs() + '<p class="full">Not sure? <button class="linkbtn" data-act="start" data-test="1" data-kind="full">Take a full test</button> and Margin finds your weak spots.</p></div>' + schoolBand(); },
   back(){ const m = fullDone(), e = m.length ? estimate(m[m.length - 1]).total : null, n = nextUp(), s = S.session;
     const busy = s && !(S.confirm === "discard") ? '<div class="rs"><span>' + (isTailored(s.test) ? "Your tailored set" : isDrill(s.test) ? "Your redo drill" : "Practice Test " + esc(s.test)) + ' is in progress.</span><button class="btn primary" data-act="resume">Resume</button><button class="btn dark" data-act="discard">Discard</button></div>'
       : s ? '<div class="rs"><span class="ask">Discard this attempt?</span><button class="btn dark" data-act="cancel">Keep it</button><button class="btn primary" data-act="discard-yes">Discard</button></div>' : "";
