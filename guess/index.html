@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guess the whole SAT | Margin</title>
+<script>if(location.protocol==="http:"&&location.hostname.endsWith("marginsat.com"))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
+<meta name="description" content="A one-button game. 98 SAT questions you can't see. Tap A, B, C or D and find out how many in a row you can guess.">
+<link rel="canonical" href="https://marginsat.com/guess/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Margin"><meta property="og:title" content="Guess the whole SAT"><meta property="og:description" content="A one-button game. 98 SAT questions you can't see. Tap A, B, C or D and find out how many in a row you can guess."><meta property="og:url" content="https://marginsat.com/guess/"><meta property="og:image" content="https://marginsat.com/og.png?v=3">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#24201d;--mute:#57504a;--sheet:#fff;--red:#7a2231}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:20px 16px}
+main{width:min(100%,460px);text-align:center}
+h1{font:600 clamp(28px,8vw,44px)/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 6px}
+p{margin:0;color:var(--mute)}
+canvas{width:min(100%,42vh);aspect-ratio:1;display:block;margin:10px auto}
+#n{font:600 clamp(28px,8vw,40px)/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#m{min-height:52px}
+#k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+button{font:600 26px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:68px;border:0;border-radius:18px;background:var(--red);color:#fff8f0;cursor:pointer}
+button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#e{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#e button{font-size:19px}#e #c{background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 2px var(--red)}
+#h{margin-top:22px}a{color:var(--red)}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Guess the whole SAT</h1><p id="q">Question 1 of 98. You can't see it. Just pick.</p>
+<canvas id="v" width="800" height="800" role="img" aria-label="Dots for the people still in the game"></canvas>
+<div id="n" aria-live="polite">8,300,000,000</div><p id="m">people playing with you</p>
+<div id="k"></div><div id="e" hidden><button id="a">Go again</button><button id="c">Copy my streak</button></div>
+<p id="h"><a href="/">Practice with questions you can see</a></p>
+</main><script>
+{
+const $=i=>document.getElementById(i),W=8.3e9,g=$('v').getContext('2d'),C=['#ff5a5f','#ffb400','#2f7fe8','#25b878','#a06bff','#ff7ac2'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let s=0,left=W,best=0,dots=[],raf;
+try{best=+localStorage.getItem('guess-best')||0}catch{}
+// odds of each next question are a fair 1 in 4, for you and for everyone else
+const fall=n=>{if(n>400)return Math.round(n*(.25+(Math.random()+Math.random()-1)*.9*Math.sqrt(.1875/n)));let k=0;for(let i=0;i<n;i++)k+=Math.random()<.25;return k};
+const make=n=>{const c=Math.min(n,2600);dots=[...Array(c)].map((_,i)=>{const r=Math.sqrt((i+.5)/c)*(c<9?170:370),a=i*2.399963;return{x:400+r*Math.cos(a),y:400+r*Math.sin(a),c:C[Math.random()*6|0],d:0,v:0}})};
+const draw=()=>{g.clearRect(0,0,800,800);const r=Math.min(300/Math.sqrt(Math.max(1,dots.filter(d=>!d.d).length)),70);for(const d of dots){g.globalAlpha=d.d?.35:1;g.fillStyle=d.d?'#8d8790':d.c;g.beginPath();g.arc(d.x,d.y,d.d?Math.min(r,9):r,0,7);g.fill()}g.globalAlpha=1};
+const drop=then=>{cancelAnimationFrame(raf);if(calm)return then();for(const d of dots)if(Math.random()>=.25)d.d=1;let t=0;const f=()=>{for(const d of dots)if(d.d){d.v+=2.2;d.y+=d.v}draw();++t<24?raf=requestAnimationFrame(f):then()};f()};
+const show=()=>{$('n').textContent=left.toLocaleString('en-US');make(left);draw()};
+const start=()=>{s=0;left=W;$('q').textContent="Question 1 of 98. You can't see it. Just pick.";$('m').textContent='people playing with you';$('k').hidden=false;$('e').hidden=true;show()};
+const pick=()=>{const ok=Math.random()<.25;left=fall(left);drop(show);
+ if(ok){s++;$('q').textContent=`Right. Question ${s+1} of 98.`;$('m').textContent=left?'people still perfect, not counting you':"people left. it's just you now";if(s>=98)end()}else end()};
+const end=()=>{if(s>best){best=s;try{localStorage.setItem('guess-best',best)}catch{}}
+ $('q').textContent=s>=98?'You guessed the whole thing. That does not happen.':`Wrong. You got ${s} right in a row.`;
+ $('m').textContent=(s?`About 1 in ${(4**s).toLocaleString('en-US')} people get that far. `:'3 out of 4 people go out here too. ')+`Your best is ${best}.`;$('k').hidden=true;$('e').hidden=false;$('c').textContent='Copy my streak'};
+$('k').innerHTML=['A','B','C','D'].map(x=>`<button id="o${x}">${x}</button>`).join('');for(const b of $('k').children)b.addEventListener('click',pick);
+$('a').addEventListener('click',start);
+$('c').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(`i guessed ${s} SAT question${s===1?'':'s'} in a row with my eyes closed. beat that: marginsat.com/guess`);$('c').textContent='Copied'}catch{$('c').textContent="Couldn't copy"}});
+addEventListener('keydown',e=>{if(!$('k').hidden&&/^[a-d]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey)pick()});
+start();
+}
+</script></body></html>
