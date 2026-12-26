@@ -2005,3 +2005,8 @@ body.static{margin:0}
   #tests .tn b{font-size:19px}#tests .scored .tv{display:block;margin-top:2px;text-align:left}#tests .trow .tv.muted{display:none}
   #tests .ta{gap:2px;margin-top:10px}#tests .ta .btn:first-child{flex:1;min-width:0}#tests .drawer{margin:0}
 }
+
+/* no-ads plan: its line in the welcome popup and its own window */
+.in9 .ad9{margin-top:14px;padding-top:14px;border-top:1px solid #ddd5d7;color:#4d3f43;line-height:1.5;text-wrap:pretty}.in9 .ad9 .linkbtn{display:inline;min-height:0;padding:0;border:0;background:none;color:#8a1c34;font:inherit;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.in9 .ad9 .linkbtn:hover{background:none;color:#161616}
+.pl .wl-box p + p{margin-top:10px}.pl .wl-top b{font-size:22px}.pl-code code{display:block;padding:12px;background:#faf3f4;border-radius:8px;font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.pl-form{margin-top:22px;padding-top:18px;border-top:1px solid #ddd5d7}.pl-form label{display:block;margin-bottom:8px}.pl-form div{display:flex;gap:10px}.pl-form .inp{flex:1;min-width:0}.pl-msg:empty{display:none}

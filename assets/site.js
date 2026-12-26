@@ -52,7 +52,10 @@ try{
   if(/[?&]adpreview=0\b/.test(location.search)) localStorage.removeItem("m:adpreview");
   preview = localStorage.getItem("m:adpreview") === "1";
 }catch(e){}
-if(host && (live || preview)){
+/* someone on the no-ads plan (index.html sets this; the paid time ends at "until", plus three days) */
+var paid = false;
+try{ var pl = JSON.parse(localStorage.getItem("m:plus") || "{}"); paid = !!pl.id && pl.until * 1000 + 2592e5 > Date.now(); }catch(e){}
+if(host && !paid && (live || preview)){
   host.hidden = false;
   host.innerHTML = '<div class="adbox"><span class="adlabel">Advertisement</span>' + (live
     ? '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ads.client + '" data-ad-slot="' + ads.slot + '" data-ad-format="auto" data-full-width-responsive="true"></ins>'
