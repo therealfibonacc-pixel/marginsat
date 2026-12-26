@@ -26,6 +26,8 @@ This repository holds the built site, served by GitHub Pages. Progress is saved 
 
 Since December 2026 every page except the test screen uses a plain style: one 15px text size, system fonts, underlined text links, actions shown as [bracketed] links, dashed rules between sections, and light gray and red boxes for key details. The rules are the "plain", "plain, organized" and "draft A" sections at the end of `assets/app.css`. New visitors see a centered welcome and, once, a five-step popup on how Margin works that ends with Start Test 1 (`Tour` in `index.html`; "Take the 1-minute tour" reopens it). The poll's votes go to GoatCounter as the events `poll-up` and `poll-down`. The Bluebook-style test screen is untouched.
 
+The five tests on the home page are tiles in the test screen’s blue (`testRow` and `testPic` in `index.html`; the `#tests` rules at the end of `assets/app.css`, with their source in `tools/theme/13/theme.css`).
+
 Reviews: the form on the home page posts to a small Netlify project, `marginsat-reviews` (Netlify Forms, honeypot spam filter), whose `/thanks/` page sends the student back to `marginsat.com/#reviews-thanks`. New reviews wait in the Netlify dashboard under Forms. To publish one, add it to the `REVIEWS` list in `index.html` and run `python3 tools/prerender.py`. The "Trusted by" line is `TRUST_LINE` next to it.
 
 Ads appear in one labeled slot near the bottom of the home page, reports, history, the bank and concept pages, and the landing pages. Never in the test screen, single bank questions, or paper mode. Add `?adpreview=1` to any URL to see where the slot goes before AdSense is set up (`?adpreview=0` turns the preview off).
