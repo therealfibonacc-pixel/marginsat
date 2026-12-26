@@ -426,6 +426,7 @@ def privacy_page():
                  '<a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. '
                  'You can also opt out of some third-party vendors’ use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. '
                  "Visitors in the European Economic Area, the UK and Switzerland are asked for consent before personalized ads are shown.</p>"
+                 '<h3>The no-ads plan</h3><p>If you pay for no ads, Stripe takes the payment. Your card details and email go to Stripe, and Margin never sees your card number. Your browser keeps a code that shows you’re subscribed, and Margin checks that code with Stripe about once a day while you use the site. See <a href="https://stripe.com/privacy" rel="noopener">Stripe’s privacy policy</a>.</p>'
                  "<h3>Other services</h3><p>Pages load fonts from Google Fonts, which receives your IP address to deliver them. If the Desmos calculator is turned on, it loads from desmos.com. Links to other sites are covered by those sites’ own policies.</p>"
                  "<h3>Children</h3><p>Margin is meant for high school students preparing for the SAT and isn’t directed to children under 13. Margin doesn’t knowingly collect personal information from anyone.</p>"
                  "<h3>Changes</h3><p>If this policy changes, the new version will be posted here with a new date.</p>"
