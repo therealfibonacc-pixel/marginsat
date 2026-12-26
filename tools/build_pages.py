@@ -416,8 +416,8 @@ def privacy_page():
                  '<p class="updated">Last updated ' + datetime.date.today().strftime("%B %-d, %Y") + "</p>"
                  "<p>Margin (marginsat.com) is a free SAT practice site with no accounts. This page explains what happens to information when you use it.</p>"
                  "<h3>Your practice data stays in your browser</h3><p>Your answers, scores, highlights, notes, the name you type in, and your settings are saved in your browser’s local storage on your device. "
-                 "They aren’t sent to Margin or anyone else. Clearing your browser data, or using a different browser or device, starts you fresh. PDFs you open in paper mode are read in your browser and never uploaded.</p>"
-                 "<h3>Reviews, scores and feedback</h3><p>If you send a review, a score or feedback, what you type goes to Netlify, the form service that Margin uses, so that Lamai can read it. Your name is optional. Reviews and scores may be shown on the site. Feedback isn’t.</p><h3>Visit counts</h3><p>Margin counts visits with GoatCounter, a privacy-friendly analytics service. It records which pages are visited, the referring site, and general details like browser, screen size and country. "
+                 "Apart from Elo battles, described below, they aren’t sent to Margin or anyone else. Clearing your browser data, or using a different browser or device, starts you fresh. PDFs you open in paper mode are read in your browser and never uploaded.</p>"
+                 "<h3>Elo battles</h3><p>Your battle ratings are saved in your browser. When you finish a battle, your answers, your time on each question and your rating are sent to Netlify, which hosts the battles for Margin, so that other students can play against them later. They’re stored without a name, account or email. A challenge link you share holds your answers, times and rating for those five questions.</p><h3>Reviews, scores and feedback</h3><p>If you send a review, a score or feedback, what you type goes to Netlify, the form service that Margin uses, so that Lamai can read it. Your name is optional. Reviews and scores may be shown on the site. Feedback isn’t.</p><h3>Visit counts</h3><p>Margin counts visits with GoatCounter, a privacy-friendly analytics service. It records which pages are visited, the referring site, and general details like browser, screen size and country. "
                  "It doesn’t use cookies, doesn’t store your IP address, and doesn’t track you across sites. It also counts when a practice test is started or finished, without recording any answers. "
                  'See <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter’s privacy policy</a>.</p>'
                  "<h3>Advertising</h3><p>Margin may show ads from Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a person’s prior visits to this website or other websites. "
@@ -541,8 +541,8 @@ def resources_page():
 
 # ------------------------------------------------------------------ sitemap
 def sitemap(paths):
-    urls = ["/", "/paper/"] + paths
-    pri = {"/resources/": "0.8", "/": "1.0", "/sat-practice-tests/": "0.9", "/sat-question-bank/": "0.9", "/sat-math-concepts/": "0.8", "/paper/": "0.7"}
+    urls = ["/", "/paper/", "/battle/"] + paths
+    pri = {"/resources/": "0.8", "/battle/": "0.8", "/": "1.0", "/sat-practice-tests/": "0.9", "/sat-question-bank/": "0.9", "/sat-math-concepts/": "0.8", "/paper/": "0.7"}
     body = "".join("<url><loc>" + SITE + u + "</loc><lastmod>" + TODAY + "</lastmod>" + ("<priority>" + pri[u] + "</priority>" if u in pri else "") + "</url>\n" for u in urls)
     wr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">\n' + body + "</urlset>\n")
     return urls

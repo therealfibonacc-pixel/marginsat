@@ -1,7 +1,7 @@
 /* ================= template layer =================
    Navigation, footer and home page. The test screen, scoring, bank and drills are the same code as before. */
 const GROUPS = [
-  ["practice", "Practice", [["tests","Full tests","Five timed tests, scored at the end"],["bank","Question bank",BANKMETA.index.length + " hard questions, by skill"],["concepts","Concept drills","One math idea at a time"],["paper","Paper mode","Take a test with a pen"]]],
+  ["practice", "Practice", [["tests","Full tests","Five timed tests, scored at the end"],["battle","Elo battles","Five questions against one opponent"],["bank","Question bank",BANKMETA.index.length + " hard questions, by skill"],["concepts","Concept drills","One math idea at a time"],["paper","Paper mode","Take a test with a pen"]]],
   ["review", "Review", [["progress","Score reports","What you got and what you missed"],["redo","Redo mistakes","Your misses, as short drills"],["checklist","Skills checklist","What you know and what’s left"]]],
   ["learn", "Learn", [["resources","Videos","Free lessons, sorted by topic"],["guide","Guide","How the tests and drills work"],["tutoring","1:1 tutoring","The first session is free"]]]
 ];
