@@ -2,7 +2,7 @@
    tools/configure.py rewrites the CFG line; keep it on one line. */
 (function(){
 "use strict";
-var CFG = {"goatcounter": "marginsat", "ads": {"client": "", "slot": ""}};
+var CFG = {"goatcounter": "marginsat", "ads": {"client": "ca-pub-4186093048722949", "slot": ""}};
 
 /* top bar: glass over the dark band, paper once the page scrolls past it */
 var tb = document.getElementById("topbar"), band = document.querySelector(".band");

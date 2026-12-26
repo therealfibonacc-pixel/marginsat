@@ -34,7 +34,7 @@ def pages():
     out = ["index.html"]
     for p in sorted(glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True)):
         rel = os.path.relpath(p, ROOT)
-        if rel == "index.html" or rel.startswith(("tools/", ".git/")):
+        if rel == "index.html" or rel.startswith(("tools/", ".git/", "blog-editor/", "schools-editor/")):
             continue
         out.append(rel)
     return out
