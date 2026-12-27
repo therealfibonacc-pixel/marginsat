@@ -1,22 +1,25 @@
 # Margin
 
-The site behind [marginsat.com](https://marginsat.com): five free, full-length SAT practice tests in a Bluebook-style test screen, plus a paper mode for taking the PDFs with a pen.
+The site behind [marginsat.com](https://marginsat.com): twenty free, full-length SAT practice tests in a Bluebook-style test screen, plus a paper mode for taking the PDFs with a pen.
 
 This repository holds the built site, served by GitHub Pages. Progress is saved in each visitor's browser; there is no server.
 
-- `index.html`: the practice app (tests, reports, history, redo drills, question bank, concept drills, a checklist of every SAT skill with progress bars, guide). It holds a static copy of the home page so it shows before the test data loads.
-- `data/tests.<hash>.json`: the ten tests, loaded by the app at startup
+- `index.html`: the practice app (tests, reports, history, redo drills, Tailored practice, concept drills, a checklist of every SAT skill with progress bars, guide). It holds a static copy of the home page so it shows before the test data loads.
+- `data/core.<hash>.json`: loaded at startup: test list, sizes and the video links for each test's hardest questions
+- `data/t<N>.<hash>.json`: one file per test, loaded when a student opens it
 - `assets/`: `app.css` (the app's styles), `katex.css` (math typesetting), `site.css` and `site.js` (landing pages)
-- `bank/`: the question bank, 628 original hard questions that aren't in the tests, on four levels up to Extreme, plus their figures. The app builds tailored practice sets from it based on every question a student has missed.
+- `bank/extra.<hash>.json`: 488 extra Math questions for the bonus rounds on Tests 11 to 20 and for Tailored practice
+- `bank/bank.json`: the old question bank. It's off the site for now (its questions became Tests 11 to 20) and kept so it can come back; the app loads it only to show sets students took earlier
 - `bank/concepts/`: 26 concept drills (mixtures, work rates, circle equations and more), each with a short lesson and 36 questions on three levels
 - `paper/`: paper mode, a PDF viewer with pen markup, module timers and an answer sheet
-- `tests/`: the ten practice tests as PDFs
+- `tests/`: the twenty practice tests as PDFs
 - `sat-practice-tests/`, `sat-question-bank/`, `sat-math-concepts/` (one page per drill), `sat-guide/`, `about/`, `privacy/`: plain landing pages for search engines, built by `tools/build_pages.py`
 
 - `battle/`: ranked battles. `rules.js` holds the scoring rules and the estimated SAT score, `battle.js` the page, `pool.json` the questions. The server is `tools/battle-server/`, a Netlify function (project `margin-battles`) that saves finished runs without names and hands them out as opponents. If it can't be reached, players get bots.
 
 ## Tools
 
+- `tools/build_pages.py` still has the wording from before Tests 11 to 20, so update it before running it again
 - `python3 tools/battle_pool.py` rebuilds the battle questions after the bank changes; `sh tools/battle-server/pack.sh <folder>` makes the folder to deploy to `margin-battles`.
 
 - `python3 tools/build_pages.py` rebuilds the landing pages and `sitemap.xml` from the data.
@@ -30,7 +33,7 @@ This repository holds the built site, served by GitHub Pages. Progress is saved 
 
 Since December 2026 every page except the test screen uses a plain style: one 15px text size, system fonts, underlined text links, actions shown as [bracketed] links, dashed rules between sections, and light gray and red boxes for key details. The rules are the "plain", "plain, organized" and "draft A" sections at the end of `assets/app.css`. New visitors see a centered welcome and, once, a five-step popup on how Margin works that ends with Start Test 1 (`Tour` in `index.html`; "Take the 1-minute tour" reopens it). The poll's votes go to GoatCounter as the events `poll-up` and `poll-down`. The Bluebook-style test screen is untouched.
 
-The ten tests on the home page are tiles in the test screen’s blue (`testRow` and `testPic` in `index.html`; the `#tests` rules at the end of `assets/app.css`, with their source in `tools/theme/13/theme.css`).
+The tests on the home page are tiles in the test screen’s blue (`testRow` and `testPic` in `index.html`; the `#tests` rules at the end of `assets/app.css`, with their source in `tools/theme/13/theme.css`).
 
 Reviews: the form on the home page posts to a small Netlify project, `marginsat-reviews` (Netlify Forms, honeypot spam filter), whose `/thanks/` page sends the student back to `marginsat.com/#reviews-thanks`. New reviews wait in the Netlify dashboard under Forms. To publish one, add it to the `REVIEWS` list in `index.html` and run `python3 tools/prerender.py`. The "Trusted by" line is `TRUST_LINE` next to it.
 

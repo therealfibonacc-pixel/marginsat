@@ -2011,3 +2011,11 @@ body.static{margin:0}
 .pl .wl-box p + p{margin-top:10px}.pl .wl-top b{font-size:22px}.pl-code code{display:block;padding:12px;background:#faf3f4;border-radius:8px;font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .pl-form{margin-top:22px;padding-top:18px;border-top:1px solid #ddd5d7}.pl-form label{display:block;margin-bottom:8px}.pl-form div{display:flex;gap:10px}.pl-form .inp{flex:1;min-width:0}.pl-msg:empty{display:none}
 .pl .wl-box ul{margin:12px 0 0;padding-left:20px}.pl .wl-box li{margin-top:6px}.pl-wait{margin-top:20px}.pl-wait > label:first-child{display:block;margin-bottom:8px;font-weight:600}.pl-wait .inp{width:100%}.pl-wait .hp{position:absolute;left:-9999px}.pl-wait .pl-yes{display:flex;gap:10px;margin-top:14px;cursor:pointer}.pl-yes input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#8a1c34}.pl-wait .fine{margin-top:14px!important;color:#595959;font-size:14px}.pl-wait .wl-acts{margin-top:18px}
+
+/* videos on the score report */
+.vids .vl{list-style:none;margin:0;padding:0}.vids .vl li{border-top:1px dashed var(--line,#ccc)}.vids .vl li>*{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:12px 0;color:inherit}
+.vids .vl b{grid-column:1}.vids .vl span{grid-column:1}.vids .vl i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;color:var(--ink-2)}
+.bk-cols.one{grid-template-columns:minmax(0,1fr)}
+/* one section on its own fills both columns */
+.azs > div:only-child{grid-column:1/-1}
+@media (min-width:861px){.azs > div:only-child,.bk-cols.one > .bk-col{columns:2;column-gap:56px}.azs > div:only-child h3,.bk-cols.one h3{column-span:all}.azs > div:only-child .az,.bk-cols.one .bk-dom{break-inside:avoid}}
