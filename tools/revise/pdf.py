@@ -1,11 +1,10 @@
 import json,glob,re,subprocess,sys,os,html,threading,http.server
 from playwright.sync_api import sync_playwright
-S='/home/claude/src/'; D=json.load(open(glob.glob(S+'data/tests.*.json')[0]))['free']; OLD='/home/claude/w/tests/oldpdf/'
-os.makedirs(OLD,exist_ok=True)
-for n in '12345':
-    if not os.path.exists(OLD+f'margin-sat-test-{n}.pdf'): subprocess.run(['cp',S+f'tests/margin-sat-test-{n}.pdf',OLD],check=True)
-B='/home/claude/w/tests/b/'; os.makedirs(B,exist_ok=True)
-for d,r in(('nf','/home/claude/w/tests/fo/node_modules/@fontsource/noto-serif/files'),('assets2','/home/claude/w/dist/13/assets'),('bank',S+'bank')):
+# python3 tools/revise/pdf.py 6,7   builds those PDFs and updates paper/keys.json and MODS in paper/index.html.
+# Needs poppler and the Noto Serif files: NOTO=<folder of @fontsource/noto-serif/files>
+S=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/'; D=json.load(open(S+re.search(r'data/tests\.\w+\.json',open(S+'index.html').read())[0]))['free']; OLD=S+'tests/earlier/'
+B='/tmp/margin-pdf/'; os.makedirs(B,exist_ok=True)
+for d,r in(('nf',os.environ['NOTO']),('assets2',S+'assets'),('bank',S+'bank')):
     if not os.path.exists(B+d): os.symlink(r,B+d)
 ref=OLD+'margin-sat-test-5.pdf'; subprocess.run(['pdftocairo','-svg','-f','18','-l','18',ref,B+'ref.svg'],check=True)
 kc=open(S+'assets/katex.css').read()
@@ -79,10 +78,10 @@ class H(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k): super().__init__(*a,directory=B,**k)
     def log_message(s,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8177),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
-MODS={}; KEYS={}; oldK=json.load(open('/home/claude/w/tests/oldkeys.json'))
+MODS={}; KEYS=json.load(open(S+'paper/keys.json'))
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
-    for n in(sys.argv[1] if len(sys.argv)>1 else '12345'):
+    for n in(sys.argv[1].split(',') if len(sys.argv)>1 else list(D)):
         open(B+f't{n}.html','w').write(build(n)); g=b.new_page(); g.goto(f'http://127.0.0.1:8177/t{n}.html'); g.evaluate('document.fonts.ready'); g.wait_for_timeout(500)
         f=lambda s:f'<div style="font:7pt Helvetica,Arial;color:#5d4f53;width:100%;padding:0 .6in;display:flex;justify-content:space-between">{s}</div>'
         out=S+f'tests/margin-sat-test-{n}.pdf'
@@ -93,4 +92,5 @@ with sync_playwright() as p:
         MODS[n]={'pages':len(t),'sections':sec}; print(n,len(t),[s['page'] for s in sec],os.path.getsize(out)//1000,'KB')
         KEYS[f'margin-test-{n}-2']={m:[{'a':q['answer'],'s':q['skill']} if q.get('choices') else {'a':None,'g':q['accept'],'d':disp2,'s':q['skill']} for q in D[n][m] for disp2 in[' or '.join(dict.fromkeys(q.get('accept') or [])).replace('-','−')]] for m in('RW1','RW2','M1','M2')}
     b.close()
-json.dump(MODS,open('/home/claude/w/tests/mods.json','w')); json.dump({**KEYS,**oldK},open(S+'paper/keys.json','w'),ensure_ascii=False)
+json.dump(KEYS,open(S+'paper/keys.json','w'),ensure_ascii=False)
+X=open(S+'paper/index.html').read(); m=re.search(r'const MODS = (\{.*?\});\n',X); X=X.replace(m[0],'const MODS = '+json.dumps({**json.loads(m[1]),**MODS})+';\n'); open(S+'paper/index.html','w').write(X)

@@ -1,7 +1,7 @@
 """Build Margin's landing pages for search engines, plus sitemap.xml.
 
 These are plain HTML pages (no app, no test data) that describe what Margin has and link into the app:
-  /sat-practice-tests/            the five full tests, their format and two sample questions
+  /sat-practice-tests/            the ten full tests, their format and two sample questions
   /sat-question-bank/             the 628-question bank: tiers, skills, four sample questions
   /sat-math-concepts/             the 26 concept drills, by domain
   /sat-math-concepts/<id>/        one page per drill: key idea, trap, Desmos note, three worked examples
@@ -130,7 +130,7 @@ def page(path, title, desc, h1, lead, body, crumbs=(), side="", hero_btns="", ka
 <meta property="og:title" content="{E(og_title or title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/og.png?v=3">
+<meta property="og:image" content="{SITE}/og.png?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -276,8 +276,8 @@ def tests_page():
     fmt = ('<div class="tablewrap"><table class="kv"><thead><tr><th class="l">Part</th><th>Questions</th><th>Time</th></tr></thead><tbody>' + rows +
            "</tbody><tfoot><tr><th scope=\"row\">Total</th><td>98</td><td>2 h 14 min</td></tr></tfoot></table></div>")
     tl = "".join('<div class="trow"><div><span class="tn">Practice Test ' + t + '</span><span class="tm">98 questions · 2 h 14 min · every answer explained</span></div>'
-                 '<div class="row"><a class="btn sm" href="/#start-' + t + '">Start</a><a class="btn sm quiet" href="/tests/margin-sat-test-' + t + '.pdf">PDF</a></div></div>' for t in "12345")
-    tests = sheet('<div class="tlist">' + tl + "</div>", cls="st-tests", h2="The five tests", more='<a class="more" href="/paper/">Take one on paper</a>')
+                 '<div class="row"><a class="btn sm" href="/#start-' + t + '">Start</a><a class="btn sm quiet" href="/tests/margin-sat-test-' + t + '.pdf">PDF</a></div></div>' for t in map(str, range(1, 11)))
+    tests = sheet('<div class="tlist">' + tl + "</div>", cls="st-tests", h2="The ten tests", more='<a class="more" href="/paper/">Take one on paper</a>')
 
     def pct(t, dom, rw):
         n = c = 0
@@ -290,7 +290,7 @@ def tests_page():
     def mrows(lst, rw):
         r = ""
         for dom, cb in lst:
-            v = [pct(t, dom, rw) for t in "12345"]
+            v = [pct(t, dom, rw) for t in map(str, range(1, 11))]
             r += '<tr><th scope="row">' + dom + "</th><td>" + str(cb) + "%</td><td>" + (str(min(v)) if min(v) == max(v) else str(min(v)) + "–" + str(max(v))) + "%</td></tr>"
         return r
     mix = ('<div class="tablewrap"><table class="kv"><thead><tr><th class="l">Domain</th><th>College Board target</th><th>Margin tests</th></tr></thead><tbody>'
@@ -310,7 +310,7 @@ def tests_page():
     samples = sheet('<div class="exs">' + example(rw, "Reading and Writing · " + rw["skill"], src="Practice Test 1, Module 2, Question " + str(rw["n"])) +
                     example(m, "Math · " + m["skill"], src="Practice Test 1, Module 2, Question " + str(m["n"])) + "</div>", h2="Two sample questions")
     faq = sheet('<div class="doc" style="padding:0">'
-                "<h3>Are the tests really free?</h3><p>Yes. All five tests, their PDFs and every explanation are free, with no account and no sign-up.</p>"
+                "<h3>Are the tests really free?</h3><p>Yes. All ten tests, their PDFs and every explanation are free, with no account and no sign-up.</p>"
                 "<h3>Where is my progress saved?</h3><p>In your browser on the device you use. Nothing is sent to a server, so clearing your browser data clears your history.</p>"
                 "<h3>How accurate is the score?</h3><p>Each full test gets an estimated score made by converting your raw score in each section with a fixed table. College Board scores the real test with a statistical model nobody outside College Board can reproduce, so treat it as a close estimate.</p>"
                 "<h3>Can I take them on paper?</h3><p>Every test comes as a PDF laid out like a paper booklet, with an answer sheet and explanations. <a href=\"/paper/\">Paper mode</a> lets you write on it in the browser and time each module.</p>"
@@ -318,9 +318,9 @@ def tests_page():
     body = tests + fmt_s + built + samples + mix_s + faq + cta("Ready for Test 1?", "Set aside 2 hours and 14 minutes, or start with a single module.", "/#start-1", "Start Test 1", ("/", "See all options"))
     path = "/sat-practice-tests/"
     wr("sat-practice-tests/index.html",
-       page(path, "Free Full-Length SAT Practice Tests (Digital SAT, Bluebook-Style)", clip("Five free full-length digital SAT practice tests in a Bluebook-style screen, with the real timing, a graphing calculator, an estimated score and every answer explained. No sign-up.", 165),
-            "Free full-length SAT practice tests", "Five complete digital SAT practice tests in a screen that works like Bluebook, with every answer explained. No account, no sign-up.",
-            body, side=side([("5", "full tests"), ("490", "questions")]), katex=True, nav_on=path,
+       page(path, "Free Full-Length SAT Practice Tests (Digital SAT, Bluebook-Style)", clip("Ten free full-length digital SAT practice tests in a Bluebook-style screen, with the real timing, a graphing calculator, an estimated score and every answer explained. No sign-up.", 165),
+            "Free full-length SAT practice tests", "Ten complete digital SAT practice tests in a screen that works like Bluebook, with every answer explained. No account, no sign-up.",
+            body, side=side([("10", "full tests"), ("980", "questions")]), katex=True, nav_on=path,
             hero_btns='<div class="row"><a class="btn primary" href="/#start-1">Start Test 1</a><a class="btn" href="/paper/">Take one on paper</a></div>'))
     return [path]
 
@@ -394,7 +394,7 @@ def about_page():
     body = sheet('<div class="doc legal" style="padding:0">'
                  "<p>Margin is free SAT practice made by Lamai Hons. "
                  "It started as the practice he wanted for himself: tests that feel like Bluebook, questions harder than the real thing, and explanations that name the trap instead of just giving the answer.</p>"
-                 "<h3>What’s here</h3><ul><li><a href=\"/sat-practice-tests/\">Five full-length practice tests</a> in a Bluebook-style screen, plus PDFs for <a href=\"/paper/\">paper mode</a>.</li>"
+                 "<h3>What’s here</h3><ul><li><a href=\"/sat-practice-tests/\">Ten full-length practice tests</a> in a Bluebook-style screen, plus PDFs for <a href=\"/paper/\">paper mode</a>.</li>"
                  "<li>A <a href=\"/sat-question-bank/\">bank of 628 questions</a> with Tailored practice built from your misses.</li>"
                  "<li><a href=\"/sat-math-concepts/\">26 SAT Math concept drills</a>, one idea at a time.</li>"
                  "<li><a href=\"/the-art-of-solving-problems.pdf\">The Art of Solving Problems</a>, a guide to how top scorers read, plan, choose and check.</li></ul>"
@@ -406,7 +406,7 @@ def about_page():
                  "</div>")
     path = "/about/"
     person = {"@type": "AboutPage", "url": SITE + path, "mainEntity": {"@id": SITE + "/#org"}}
-    wr("about/index.html", page(path, "About Margin", "Margin is free, independent SAT practice made by Lamai Hons: five Bluebook-style tests, a bank of 628 questions, and 26 SAT Math concept drills.",
+    wr("about/index.html", page(path, "About Margin", "Margin is free, independent SAT practice made by Lamai Hons: ten Bluebook-style tests, a bank of 628 questions, and 26 SAT Math concept drills.",
                                 "About Margin", "Free, independent SAT practice for the digital SAT.", body, ld=[person]))
     return [path]
 
