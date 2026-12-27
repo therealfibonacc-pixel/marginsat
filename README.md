@@ -13,7 +13,11 @@ This repository holds the built site, served by GitHub Pages. Progress is saved 
 - `tests/`: the five practice tests as PDFs
 - `sat-practice-tests/`, `sat-question-bank/`, `sat-math-concepts/` (one page per drill), `sat-guide/`, `about/`, `privacy/`: plain landing pages for search engines, built by `tools/build_pages.py`
 
+- `battle/`: ranked battles. `rules.js` holds the scoring rules and the estimated SAT score, `battle.js` the page, `pool.json` the questions. The server is `tools/battle-server/`, a Netlify function (project `margin-battles`) that saves finished runs without names and hands them out as opponents. If it can't be reached, players get bots.
+
 ## Tools
+
+- `python3 tools/battle_pool.py` rebuilds the battle questions after the bank changes; `sh tools/battle-server/pack.sh <folder>` makes the folder to deploy to `margin-battles`.
 
 - `python3 tools/build_pages.py` rebuilds the landing pages and `sitemap.xml` from the data.
 - `python3 tools/prerender.py` refreshes the static copy of the home page inside `index.html` (needs Playwright).
