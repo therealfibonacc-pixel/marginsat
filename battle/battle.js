@@ -3,6 +3,7 @@ import { N, LIMIT, START, grade, step, change, knows } from "./rules.js";
 const app = document.getElementById("app"), say = document.getElementById("say");
 const LIVE = /(^|\.)marginsat\.com$/.test(location.hostname);
 const API = (LIVE ? "https://margin-battles.netlify.app" : "") + "/api/battle/";
+const TEST = new URLSearchParams(location.search).has("test"); // keeps trial battles out of the real opponent pool
 const NAME = { math: "Math", rw: "Reading and Writing" }, KEY = "mb:v2", DAY = 864e5;
 const SETTLED = 10; // battles in a section before its estimate stops being called early
 const ten = v => Math.round(v / 10) * 10; // SAT scores come in tens
@@ -50,7 +51,7 @@ const count = path => { try { window.goatcounter?.count?.({ path, title: path, e
 /* text/plain keeps this a simple request, so the browser doesn't send a second one first */
 async function api(op, body) {
   try {
-    const r = await fetch(API + op, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "text/plain" }, signal: AbortSignal.timeout(4000) });
+    const r = await fetch(API + op, { method: "POST", body: JSON.stringify(TEST ? { ...body, test: true } : body), headers: { "content-type": "text/plain" }, signal: AbortSignal.timeout(4000) });
     return r.ok ? await r.json() : null;
   } catch { return null; }
 }

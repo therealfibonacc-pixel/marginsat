@@ -49,8 +49,8 @@ export default async (req: Request, context: Context) => {
     x = JSON.parse(text);
   } catch { return send({ error: "bad json" }, 400); }
 
-  // previews get their own runs, so testing never mixes with real students
-  const store = getStore(context.deploy?.context === "production" ? "runs" : "runs-preview");
+  // tests (marginsat.com/battle/?test) and previews get their own runs, so they never show up as real students
+  const store = getStore(context.deploy?.context === "production" && !x?.test ? "runs" : "runs-preview");
   const op = context.params.op;
 
   if (op === "match") {
