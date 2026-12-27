@@ -44,3 +44,9 @@ The popup new visitors see once (`Tour.start` in `index.html`, source in `tools/
 
 ### Score reports in the margins
 Students send score screenshots through the "Share your score" form (Netlify form `score` on marginsat-reviews, with an image upload and a consent box). To add one: download it from Netlify, blur or crop any name, save a 300px-wide `.webp` in `assets/scores/`, add it to `SCORES` in `index.html`, then run the prerender. The columns only show on screens 1280px and wider, and never on the test screen.
+
+## Where tests run, and the pages for each test
+
+- Timed tests, sections, modules and drills run at `test.html`. It loads `index.html` without the ad code, so edit only `index.html`, and never put AdSense on `test.html`. Starting or resuming a test anywhere saves it in the browser and opens `test.html`. Old `/#start-N` links still work.
+- `tools/build_test_pages.py` builds `/sat-practice-tests/test-N/`, `/hard-sat-math-questions/` and their sitemap lines. The worked solutions are in `tools/hard_questions.py`. Rerun it after a test's questions, or the menu or footer on `/sat-practice-tests/`, change.
+- A "beat my score" link is `/sat-practice-tests/test-N/?beat=1340`. It holds only the test number and the estimated score.

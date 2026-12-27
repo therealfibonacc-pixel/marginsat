@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<!-- Where every timed test runs. This page loads index.html without its ad code and its home page markup, so a test never shows an ad
+     and there is only one copy of the app to edit. Keep AdSense off this address. It opens the test saved in this browser, or test.html#start-7. -->
+<script>if(location.protocol==="http:"&&location.hostname.endsWith("marginsat.com"))location.replace("https://"+location.host+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Practice test | Margin</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<p id="wait" style="margin:0;min-height:90vh;display:grid;place-content:center;text-align:center;font:18px/1.5 sans-serif;color:#1d1215">Loading your test</p>
+<noscript><p style="padding:24px;font-family:sans-serif">Margin needs JavaScript to run the practice tests.</p></noscript>
+<script>
+(function(){
+  var tries = 0;
+  function go(){
+    fetch("index.html", tries ? {cache: "reload"} : {}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(h){
+      if(h.indexOf("__marginApp") < 0) throw new Error("app");
+      var cut = function(a, b, put){ var i = h.indexOf(a), j = h.indexOf(b, i); if(i >= 0 && j >= 0) h = h.slice(0, i) + (put || "") + h.slice(j + b.length); };
+      cut("<!--adsense-->", "<!--/adsense-->");
+      cut("<!--pre-->", "<!--/pre-->", '<p style="margin:0;min-height:90vh;display:grid;place-content:center;text-align:center;font-size:18px">Loading your test</p>');
+      cut("<!--prefoot-->", "<!--/prefoot-->");
+      cut('<link rel="canonical"', ">");
+      cut("<title>", "</title>", '<title>Practice test | Margin</title><meta name="robots" content="noindex">');
+      h = h.replace("<head>", "<head><script>window.__MARGIN_RUN=1<\/script>");
+      document.open(); document.write(h); document.close();
+    }).catch(function(){
+      if(++tries < 4){ setTimeout(go, 700 * tries); return; }
+      document.getElementById("wait").innerHTML = 'Margin couldn’t load your test. Check your connection, then try again.<br><br><a href="" onclick="location.reload();return false">Try again</a>';
+    });
+  }
+  go();
+})();
+</script>
+</body></html>
